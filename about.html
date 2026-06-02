@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tentang Kami — Sanareé Coffee</title>
+  <link rel="icon" href="assets/logo.jpeg" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* ── Timeline ─────────────────────────────────────── */
+    .timeline { position: relative; padding-left: 28px; }
+    .timeline::before {
+      content: '';
+      position: absolute; left: 10px; top: 8px; bottom: 8px;
+      width: 2px;
+      background: linear-gradient(180deg, var(--gold), var(--sage));
+    }
+    .timeline-item { position: relative; margin-bottom: 36px; }
+    .timeline-dot {
+      position: absolute; left: -24px; top: 6px;
+      width: 14px; height: 14px;
+      background: var(--gold);
+      border-radius: 50%;
+      border: 3px solid var(--cream);
+      box-shadow: 0 0 0 2px var(--gold);
+    }
+    .timeline-year {
+      font-size: .75rem; font-weight: 700;
+      color: var(--gold); letter-spacing: .08em;
+      text-transform: uppercase; margin-bottom: 6px;
+    }
+    .timeline-title {
+      font-family: var(--font-display);
+      font-size: 1.05rem; font-weight: 600;
+      color: var(--coffee-dark); margin-bottom: 6px;
+    }
+    .timeline-desc { font-size: .88rem; color: var(--text-mid); line-height: 1.7; }
+
+    /* ── Value cards ──────────────────────────────────── */
+    .value-card {
+      background: var(--white);
+      border: 1px solid rgba(196,163,90,.1);
+      border-radius: var(--radius-lg);
+      padding: 28px 24px;
+      text-align: center;
+      transition: var(--transition);
+      height: 100%;
+    }
+    .value-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+      border-color: rgba(196,163,90,.25);
+    }
+    .value-icon {
+      width: 64px; height: 64px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem;
+      margin: 0 auto 18px;
+    }
+
+    /* ── Milestone bar ────────────────────────────────── */
+    .milestone-bar {
+      background: var(--white);
+      border: 1px solid rgba(196,163,90,.12);
+      border-radius: var(--radius-lg);
+      padding: 24px 28px;
+      display: flex; align-items: center; justify-content: space-around;
+      flex-wrap: wrap; gap: 20px;
+    }
+    .ms-item { text-align: center; }
+    .ms-num {
+      font-family: var(--font-display);
+      font-size: 2rem; font-weight: 700;
+      color: var(--coffee-mid); line-height: 1;
+    }
+    .ms-label { font-size: .78rem; color: var(--text-light); text-transform: uppercase; letter-spacing: .06em; margin-top: 4px; }
+    .ms-sep { width: 1px; height: 48px; background: var(--beige); }
+
+    /* ── Vision/Mission Cards ─────────────────────────── */
+    .vm-card {
+      border-radius: var(--radius-xl);
+      padding: 40px 36px;
+      height: 100%;
+    }
+    .vm-card.vision { background: linear-gradient(135deg, var(--coffee-dark), #4A2810); }
+    .vm-card.mission { background: var(--white); border: 1px solid rgba(196,163,90,.15); }
+    .vm-card-icon {
+      width: 56px; height: 56px;
+      border-radius: var(--radius-md);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem; margin-bottom: 20px;
+    }
+    .vm-card.vision .vm-card-icon { background: rgba(196,163,90,.2); color: var(--gold); }
+    .vm-card.mission .vm-card-icon { background: rgba(138,158,126,.15); color: var(--sage-dark); }
+    .vm-card-title {
+      font-family: var(--font-display);
+      font-size: 1.4rem; font-weight: 700; margin-bottom: 16px;
+    }
+    .vm-card.vision .vm-card-title { color: var(--gold); }
+    .vm-card.mission .vm-card-title { color: var(--coffee-dark); }
+    .vm-card.vision p { color: rgba(245,240,232,.8); line-height: 1.8; font-size: .95rem; }
+
+    /* ── Team grid ────────────────────────────────────── */
+    .team-grid-leader { max-width: 320px; margin: 0 auto 40px; }
+
+    /* ── Partner logos ────────────────────────────────── */
+    .partner-logo {
+      background: var(--white);
+      border: 1px solid rgba(196,163,90,.1);
+      border-radius: var(--radius-md);
+      padding: 20px 28px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: .85rem; font-weight: 700;
+      color: var(--text-light);
+      transition: var(--transition);
+      text-align: center;
+      min-height: 72px;
+    }
+    .partner-logo:hover {
+      border-color: rgba(196,163,90,.3);
+      color: var(--coffee-mid);
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-sm);
+    }
+  </style>
+</head>
+<body>
+
+<!-- Loading -->
+<div id="loading-screen">
+  <img src="assets/logo.jpeg" alt="SC" class="loading-logo" onerror="this.src='https://placehold.co/100x100/3D2B1F/F5F0E8?text=SC'"/>
+  <div class="loading-bar"><div class="loading-bar-fill"></div></div>
+</div>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg sticky-top">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">
+      <img src="assets/logo.jpeg" alt="Logo" onerror="this.src='https://placehold.co/48x48/3D2B1F/F5F0E8?text=SC'" />
+      <div><span class="brand-name">Sanareé Coffee</span><span class="brand-tagline">Premium Coffee Experience</span></div>
+    </a>
+    <div class="d-flex align-items-center gap-2 d-lg-none">
+      <button id="dark-toggle"></button>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+        <i class="bi bi-list" style="font-size:1.5rem;color:var(--coffee-dark)"></i>
+      </button>
+    </div>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-1">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="products.html">Menu</a></li>
+        <li class="nav-item"><a class="nav-link" href="education.html">Edukasi</a></li>
+        <li class="nav-item"><a class="nav-link" href="gallery.html">Galeri</a></li>
+        <li class="nav-item"><a class="nav-link active" href="about.html">Tentang</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Kontak</a></li>
+      </ul>
+      <div class="d-none d-lg-flex align-items-center gap-3 ms-3">
+        <button id="dark-toggle"></button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- Page Hero -->
+<section class="page-hero">
+  <div class="container text-center reveal">
+    <p class="section-subtitle">Cerita Kami</p>
+    <h1 class="section-title mb-3">Tentang <span class="coffee-text">Sanareé Coffee</span></h1>
+    <div class="divider-line mx-auto mb-3"></div>
+    <p style="color:var(--text-light);max-width:520px;margin:0 auto">Lebih dari sekadar coffee shop — kami adalah komunitas pecinta kopi yang berkomitmen menghadirkan pengalaman kopi terbaik.</p>
+  </div>
+</section>
+
+<!-- ══════════════════ BRAND STORY ══════════════════ -->
+<section class="section-pad" style="background:var(--cream)">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-5 reveal-left">
+        <div class="about-img-stack">
+          <img src="https://images.unsplash.com/photo-1559925393-8be0ec4767c8?w=700&q=80" alt="Sanareé Coffee Interior" class="about-img-main" />
+          <img src="https://images.unsplash.com/photo-1587049352846-4a222e784d38?w=350&q=80" alt="Coffee Beans" class="about-img-secondary" />
+          <div class="about-badge-card">
+            <span class="num">2022</span>
+            <span class="lbl">Berdiri<br>Sejak</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-7 reveal-right">
+        <p class="section-subtitle">Kisah Kami</p>
+        <h2 class="section-title mb-3">Lahir dari <span class="coffee-text">Cinta</span> terhadap Kopi</h2>
+        <div class="divider-line mb-4"></div>
+        <p style="color:var(--text-mid);line-height:1.9;margin-bottom:18px;font-size:.96rem">
+          Sanareé Coffee lahir pada tahun 2022 dari sebuah mimpi sederhana namun penuh passion — menciptakan tempat di mana kopi bukan hanya minuman, melainkan sebuah pengalaman yang tak terlupakan.
+        </p>
+        <p style="color:var(--text-mid);line-height:1.9;margin-bottom:18px;font-size:.96rem">
+          Didirikan oleh sekelompok mahasiswa dengan kecintaan mendalam terhadap kopi dan budaya café, Sanareé tumbuh dari sebuah konsep menjadi coffee shop yang kini dicintai ribuan pelanggan setia.
+        </p>
+        <p style="color:var(--text-mid);line-height:1.9;margin-bottom:32px;font-size:.96rem">
+          Nama "Sanareé" terinspirasi dari kata "sanare" (Latin: menyembuhkan) — karena kami percaya bahwa secangkir kopi yang disajikan dengan cinta mampu menyembuhkan hari yang paling berat sekalipun.
+        </p>
+        <!-- Milestone bar -->
+        <div class="milestone-bar reveal">
+          <div class="ms-item"><div class="ms-num"><span data-count="5000" data-suffix="+">5000+</span></div><div class="ms-label">Pelanggan</div></div>
+          <div class="ms-sep d-none d-sm-block"></div>
+          <div class="ms-item"><div class="ms-num"><span data-count="50" data-suffix="+">50+</span></div><div class="ms-label">Varian Menu</div></div>
+          <div class="ms-sep d-none d-sm-block"></div>
+          <div class="ms-item"><div class="ms-num">4.9</div><div class="ms-label">Rating ⭐</div></div>
+          <div class="ms-sep d-none d-sm-block"></div>
+          <div class="ms-item"><div class="ms-num"><span data-count="3" data-suffix="+">3+</span></div><div class="ms-label">Tahun</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ VISION & MISSION ══════════════════ -->
+<section class="section-pad" style="background:var(--beige)">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-subtitle">Arah Kami</p>
+      <h2 class="section-title">Visi & <span class="coffee-text">Misi</span></h2>
+      <div class="divider"></div>
+    </div>
+    <div class="row g-4">
+      <div class="col-lg-5 reveal-left">
+        <div class="vm-card vision">
+          <div class="vm-card-icon"><i class="bi bi-eye-fill"></i></div>
+          <div class="vm-card-title">Visi</div>
+          <p>"Menjadi coffee shop pilihan utama yang menghadirkan kualitas kopi terbaik, pengalaman yang tak terlupakan, serta edukasi kopi yang menginspirasi bagi masyarakat Indonesia dan dunia."</p>
+        </div>
+      </div>
+      <div class="col-lg-7 reveal-right">
+        <div class="vm-card mission">
+          <div class="vm-card-icon"><i class="bi bi-bullseye"></i></div>
+          <div class="vm-card-title">Misi</div>
+          <ul class="vm-list">
+            <li><i class="bi bi-check-circle-fill"></i>Menyediakan kopi specialty berkualitas tinggi yang bersumber dari petani lokal terbaik Indonesia.</li>
+            <li><i class="bi bi-check-circle-fill"></i>Memberikan pelayanan terbaik dengan kehangatan dan keramahan yang tulus kepada setiap pelanggan.</li>
+            <li><i class="bi bi-check-circle-fill"></i>Mengedukasi pelanggan tentang dunia kopi melalui konten, workshop, dan pengalaman langsung.</li>
+            <li><i class="bi bi-check-circle-fill"></i>Mendukung petani kopi lokal dan praktik pertanian yang berkelanjutan dan ramah lingkungan.</li>
+            <li><i class="bi bi-check-circle-fill"></i>Membangun komunitas pecinta kopi yang aktif, inklusif, dan saling menginspirasi.</li>
+            <li><i class="bi bi-check-circle-fill"></i>Terus berinovasi dalam produk, teknologi, dan pengalaman pelanggan untuk tetap relevan di era modern.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ VALUES ══════════════════ -->
+<section class="section-pad" style="background:var(--cream)">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-subtitle">Nilai Kami</p>
+      <h2 class="section-title">Yang Kami <span class="coffee-text">Pegang Teguh</span></h2>
+      <div class="divider"></div>
+    </div>
+    <div class="row g-4">
+      <div class="col-sm-6 col-lg-3 reveal">
+        <div class="value-card">
+          <div class="value-icon" style="background:rgba(107,66,38,.1);color:var(--coffee-mid)"><i class="bi bi-award-fill"></i></div>
+          <h5 style="font-family:var(--font-display);color:var(--coffee-dark);font-size:1.05rem;margin-bottom:10px">Kualitas Tanpa Kompromi</h5>
+          <p style="font-size:.85rem;color:var(--text-light);line-height:1.7;margin:0">Kami tidak pernah berkompromi soal kualitas. Setiap biji kopi, setiap proses, setiap sajian — standar tertinggi.</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3 reveal" style="transition-delay:.1s">
+        <div class="value-card">
+          <div class="value-icon" style="background:rgba(138,158,126,.15);color:var(--sage-dark)"><i class="bi bi-heart-fill"></i></div>
+          <h5 style="font-family:var(--font-display);color:var(--coffee-dark);font-size:1.05rem;margin-bottom:10px">Passion & Dedication</h5>
+          <p style="font-size:.85rem;color:var(--text-light);line-height:1.7;margin:0">Kopi bukan sekadar bisnis bagi kami. Ini adalah passion, seni, dan cara kami mengekspresikan diri.</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3 reveal" style="transition-delay:.2s">
+        <div class="value-card">
+          <div class="value-icon" style="background:rgba(196,163,90,.15);color:var(--gold)"><i class="bi bi-people-fill"></i></div>
+          <h5 style="font-family:var(--font-display);color:var(--coffee-dark);font-size:1.05rem;margin-bottom:10px">Community First</h5>
+          <p style="font-size:.85rem;color:var(--text-light);line-height:1.7;margin:0">Pelanggan adalah keluarga kami. Komunitas yang kuat adalah kunci kesuksesan jangka panjang.</p>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3 reveal" style="transition-delay:.3s">
+        <div class="value-card">
+          <div class="value-icon" style="background:rgba(107,66,38,.1);color:var(--coffee-mid)"><i class="bi bi-leaf-fill"></i></div>
+          <h5 style="font-family:var(--font-display);color:var(--coffee-dark);font-size:1.05rem;margin-bottom:10px">Sustainability</h5>
+          <p style="font-size:.85rem;color:var(--text-light);line-height:1.7;margin:0">Kami berkomitmen pada praktik bisnis yang berkelanjutan — dari sumber bahan baku hingga pengelolaan limbah.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ TIMELINE ══════════════════ -->
+<section class="section-pad" style="background:var(--beige)">
+  <div class="container">
+    <div class="row g-5 align-items-start">
+      <div class="col-lg-5 reveal-left">
+        <p class="section-subtitle">Perjalanan Kami</p>
+        <h2 class="section-title mb-3">Sejarah <span class="coffee-text">Singkat</span></h2>
+        <div class="divider-line mb-4"></div>
+        <p style="color:var(--text-mid);line-height:1.85">Dari sebuah ide sederhana di ruang kelas kampus, Sanareé Coffee berkembang menjadi brand kopi yang dipercaya ribuan pelanggan. Ini adalah perjalanan kami.</p>
+        <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=500&q=80" alt="Coffee Story" style="width:100%;border-radius:var(--radius-lg);margin-top:28px;box-shadow:var(--shadow-md)" />
+      </div>
+      <div class="col-lg-7 reveal-right">
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-year">2022 — Awal Mula</div>
+            <div class="timeline-title">Lahirnya Ide Sanareé Coffee</div>
+            <div class="timeline-desc">Sekelompok mahasiswa yang memiliki passion terhadap kopi mulai merancang konsep coffee shop yang tidak hanya menjual kopi, tetapi juga edukasi dan pengalaman. Nama "Sanareé" dipilih sebagai simbol kopi yang menyembuhkan.</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-year">2022 — Peluncuran</div>
+            <div class="timeline-title">Grand Opening Sanareé Coffee</div>
+            <div class="timeline-desc">Sanareé Coffee resmi dibuka dengan menu 20 varian minuman dan makanan. Antusiasme pelanggan melebihi ekspektasi, dengan ratusan pelanggan di hari pertama pembukaan.</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-year">2023 — Berkembang</div>
+            <div class="timeline-title">Ekspansi Menu & Program Edukasi</div>
+            <div class="timeline-desc">Menu diperluas hingga 40+ varian. Diluncurkan program "Coffee Education" — workshop reguler untuk pelanggan yang ingin belajar tentang kopi, dari biji hingga cangkir.</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-year">2024 — Digital</div>
+            <div class="timeline-title">Transformasi Digital & Loyalty Program</div>
+            <div class="timeline-desc">Peluncuran website resmi, media sosial aktif, dan Sanareé Loyalty Program. Bergabung dengan platform delivery online, memperluas jangkauan ke lebih banyak pelanggan.</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot" style="background:var(--sage)"></div>
+            <div class="timeline-year">2025 — Masa Kini</div>
+            <div class="timeline-title">5000+ Pelanggan & Terus Bertumbuh</div>
+            <div class="timeline-desc">Sanareé Coffee kini melayani lebih dari 5.000 pelanggan aktif, dengan rating 4.9 bintang dan 50+ varian menu. Mimpi kami terus tumbuh bersama komunitas kopi Indonesia.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ TEAM ══════════════════ -->
+<section class="section-pad" style="background:var(--cream)">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-subtitle">Tim Kami</p>
+      <h2 class="section-title">Orang-Orang di Balik <span class="coffee-text">Sanareé</span></h2>
+      <div class="divider"></div>
+    </div>
+
+    <!-- Leader / Ketua -->
+    <div class="team-grid-leader text-center reveal">
+      <div class="team-card">
+        <div class="team-avatar-placeholder">A</div>
+        <div class="team-name">Nama Ketua</div>
+        <div class="team-role">Ketua Kelompok / CEO</div>
+        <div class="team-nim">NIM: 00000000001</div>
+        <p style="font-size:.82rem;color:var(--text-light);margin-top:10px;line-height:1.6">Bertanggung jawab atas visi, strategi, dan arah keseluruhan bisnis Sanareé Coffee.</p>
+        <div class="team-socials">
+          <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+          <a href="#" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Team Members -->
+    <div class="row g-4">
+      <div class="col-sm-6 col-lg-3 reveal">
+        <div class="team-card">
+          <div class="team-avatar-placeholder" style="background:linear-gradient(135deg,var(--coffee-mid),var(--gold))">B</div>
+          <div class="team-name">Nama Anggota 1</div>
+          <div class="team-role">Product & Menu Manager</div>
+          <div class="team-nim">NIM: 00000000002</div>
+          <p style="font-size:.82rem;color:var(--text-light);margin-top:10px;line-height:1.6">Mengembangkan dan mengelola inovasi menu serta kualitas produk Sanareé.</p>
+          <div class="team-socials">
+            <a href="#"><i class="bi bi-instagram"></i></a>
+            <a href="#"><i class="bi bi-linkedin"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3 reveal" style="transition-delay:.1s">
+        <div class="team-card">
+          <div class="team-avatar-placeholder" style="background:linear-gradient(135deg,var(--sage-dark),var(--sage))">C</div>
+          <div class="team-name">Nama Anggota 2</div>
+          <div class="team-role">Marketing & Branding</div>
+          <div class="team-nim">NIM: 00000000003</div>
+          <p style="font-size:.82rem;color:var(--text-light);margin-top:10px;line-height:1.6">Membangun brand awareness dan strategi pemasaran digital Sanareé Coffee.</p>
+          <div class="team-socials">
+            <a href="#"><i class="bi bi-instagram"></i></a>
+            <a href="#"><i class="bi bi-tiktok"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3 reveal" style="transition-delay:.2s">
+        <div class="team-card">
+          <div class="team-avatar-placeholder" style="background:linear-gradient(135deg,var(--coffee-light),var(--coffee-dark))">D</div>
+          <div class="team-name">Nama Anggota 3</div>
+          <div class="team-role">Finance & Operations</div>
+          <div class="team-nim">NIM: 00000000004</div>
+          <p style="font-size:.82rem;color:var(--text-light);margin-top:10px;line-height:1.6">Mengelola keuangan, operasional harian, dan efisiensi bisnis Sanareé.</p>
+          <div class="team-socials">
+            <a href="#"><i class="bi bi-instagram"></i></a>
+            <a href="#"><i class="bi bi-linkedin"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-3 reveal" style="transition-delay:.3s">
+        <div class="team-card">
+          <div class="team-avatar-placeholder" style="background:linear-gradient(135deg,#8A9E7E,#5C7055)">E</div>
+          <div class="team-name">Nama Anggota 4</div>
+          <div class="team-role">Education & Content</div>
+          <div class="team-nim">NIM: 00000000005</div>
+          <p style="font-size:.82rem;color:var(--text-light);margin-top:10px;line-height:1.6">Mengembangkan konten edukasi dan program pembelajaran kopi untuk pelanggan.</p>
+          <div class="team-socials">
+            <a href="#"><i class="bi bi-instagram"></i></a>
+            <a href="#"><i class="bi bi-youtube"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="text-center mt-4 reveal">
+      <p style="font-size:.85rem;color:var(--text-light);font-style:italic">
+        <i class="bi bi-info-circle me-1"></i>
+        Data tim dapat disesuaikan dengan informasi anggota kelompok yang sebenarnya.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ PARTNERS ══════════════════ -->
+<section class="section-pad-sm" style="background:var(--beige)">
+  <div class="container">
+    <div class="section-header" style="margin-bottom:36px">
+      <p class="section-subtitle">Mitra Kami</p>
+      <h2 class="section-title">Dipercaya & <span class="coffee-text">Bermitra dengan</span></h2>
+    </div>
+    <div class="row g-3 reveal">
+      <div class="col-6 col-md-4 col-lg-2"><div class="partner-logo"><i class="bi bi-cup-hot me-2"></i>GoFood</div></div>
+      <div class="col-6 col-md-4 col-lg-2"><div class="partner-logo"><i class="bi bi-bag me-2"></i>GrabFood</div></div>
+      <div class="col-6 col-md-4 col-lg-2"><div class="partner-logo"><i class="bi bi-shop me-2"></i>ShopeeFood</div></div>
+      <div class="col-6 col-md-4 col-lg-2"><div class="partner-logo"><i class="bi bi-leaf me-2"></i>Kopi Gayo</div></div>
+      <div class="col-6 col-md-4 col-lg-2"><div class="partner-logo"><i class="bi bi-award me-2"></i>Specialty Coffee</div></div>
+      <div class="col-6 col-md-4 col-lg-2"><div class="partner-logo"><i class="bi bi-star me-2"></i>Google Maps</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ CTA ══════════════════ -->
+<section class="newsletter-section section-pad-sm">
+  <div class="container text-center reveal">
+    <h2 class="section-title mb-3" style="color:var(--cream)">Bergabunglah dengan <span class="gold-text">Keluarga Sanareé</span></h2>
+    <p style="color:rgba(245,240,232,.75);margin-bottom:32px;max-width:480px;margin-left:auto;margin-right:auto">Kunjungi kami atau pesan sekarang dan rasakan sendiri pengalaman kopi premium yang sesungguhnya.</p>
+    <div class="d-flex gap-3 justify-content-center flex-wrap">
+      <a href="products.html" class="btn-gold" style="text-decoration:none"><i class="bi bi-cup-hot-fill me-1"></i>Lihat Menu</a>
+      <a href="contact.html" class="btn-outline-custom" style="text-decoration:none;color:var(--cream);border-color:rgba(255,255,255,.4)"><i class="bi bi-geo-alt me-1"></i>Kunjungi Kami</a>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-4">
+        <div class="footer-brand">
+          <img src="assets/logo.jpeg" alt="Sanareé Coffee" onerror="this.src='https://placehold.co/56x56/F5F0E8/3D2B1F?text=SC'" />
+          <div class="footer-brand-name">Sanareé Coffee</div>
+          <div class="footer-tagline">Premium Coffee Experience</div>
+        </div>
+        <p class="footer-desc">Menghadirkan kopi premium berkualitas tinggi dengan suasana yang hangat dan aesthetic. Setiap cangkir adalah sebuah cerita.</p>
+        <div class="footer-socials">
+          <a href="#"><i class="bi bi-whatsapp"></i></a>
+          <a href="#"><i class="bi bi-instagram"></i></a>
+          <a href="#"><i class="bi bi-tiktok"></i></a>
+          <a href="#"><i class="bi bi-facebook"></i></a>
+          <a href="#"><i class="bi bi-youtube"></i></a>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-2">
+        <div class="footer-title">Navigasi</div>
+        <ul class="footer-links">
+          <li><a href="index.html"><i class="bi bi-chevron-right"></i>Home</a></li>
+          <li><a href="products.html"><i class="bi bi-chevron-right"></i>Menu</a></li>
+          <li><a href="education.html"><i class="bi bi-chevron-right"></i>Edukasi</a></li>
+          <li><a href="gallery.html"><i class="bi bi-chevron-right"></i>Galeri</a></li>
+          <li><a href="about.html"><i class="bi bi-chevron-right"></i>Tentang</a></li>
+          <li><a href="contact.html"><i class="bi bi-chevron-right"></i>Kontak</a></li>
+        </ul>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="footer-title">Tim Kami</div>
+        <ul class="footer-links">
+          <li><a href="#"><i class="bi bi-person"></i>Nama Ketua — CEO</a></li>
+          <li><a href="#"><i class="bi bi-person"></i>Nama Anggota 1 — Product</a></li>
+          <li><a href="#"><i class="bi bi-person"></i>Nama Anggota 2 — Marketing</a></li>
+          <li><a href="#"><i class="bi bi-person"></i>Nama Anggota 3 — Finance</a></li>
+          <li><a href="#"><i class="bi bi-person"></i>Nama Anggota 4 — Education</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-3">
+        <div class="footer-title">Kontak</div>
+        <div class="footer-contact-item"><i class="bi bi-geo-alt-fill"></i><span>Jl. Kopi Nusantara No. 88, Karawang, Jawa Barat 41315</span></div>
+        <div class="footer-contact-item"><i class="bi bi-telephone-fill"></i><span>+62 812-3456-7890</span></div>
+        <div class="footer-contact-item"><i class="bi bi-envelope-fill"></i><span>hello@sanaree.coffee</span></div>
+        <div class="footer-contact-item"><i class="bi bi-clock-fill"></i><span>Sen–Jum 07.00–22.00</span></div>
+      </div>
+    </div>
+  </div>
+  <hr class="footer-divider" />
+  <div class="container">
+    <div class="footer-bottom">
+      <span>&copy; 2025 Sanareé Coffee. All rights reserved.</span>
+      <span>Made with <i class="bi bi-heart-fill" style="color:#E74C3C;font-size:.8rem"></i> for coffee lovers</span>
+    </div>
+  </div>
+</footer>
+
+<button id="back-to-top"><i class="bi bi-chevron-up"></i></button>
+<div class="lightbox-overlay" id="lightbox"><button class="lightbox-close" id="lightbox-close"><i class="bi bi-x-lg"></i></button><img class="lightbox-img" id="lightbox-img" src="" alt="Preview" /></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Galeri — Sanareé Coffee</title>
+  <link rel="icon" href="assets/logo.jpeg" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* ── Masonry-like Gallery Grid ───────────────────── */
+    .gallery-grid {
+      columns: 3;
+      column-gap: 16px;
+    }
+    .gallery-grid-item {
+      break-inside: avoid;
+      margin-bottom: 16px;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      cursor: pointer;
+      position: relative;
+    }
+    .gallery-grid-item img {
+      width: 100%;
+      display: block;
+      transition: transform .5s ease;
+    }
+    .gallery-grid-item:hover img { transform: scale(1.06); }
+    .gallery-grid-overlay {
+      position: absolute; inset: 0;
+      background: rgba(61,43,31,0);
+      transition: var(--transition);
+      display: flex; align-items: center; justify-content: center;
+      flex-direction: column; gap: 6px;
+    }
+    .gallery-grid-item:hover .gallery-grid-overlay { background: rgba(61,43,31,.55); }
+    .gallery-grid-overlay i {
+      color: #fff; font-size: 1.8rem;
+      opacity: 0; transform: scale(.5);
+      transition: var(--transition);
+    }
+    .gallery-grid-overlay span {
+      color: rgba(255,255,255,.85);
+      font-size: .78rem;
+      font-weight: 600;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: var(--transition) .05s;
+    }
+    .gallery-grid-item:hover .gallery-grid-overlay i,
+    .gallery-grid-item:hover .gallery-grid-overlay span {
+      opacity: 1; transform: none;
+    }
+
+    @media (max-width: 992px) { .gallery-grid { columns: 2; } }
+    @media (max-width: 576px)  { .gallery-grid { columns: 1; } }
+
+    /* ── Lightbox (full) ─────────────────────────────── */
+    .lightbox-full {
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,.94);
+      z-index: 3000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+    .lightbox-full.active { display: flex; }
+    .lightbox-full-img {
+      max-width: 90vw;
+      max-height: 85vh;
+      border-radius: var(--radius-md);
+      box-shadow: 0 24px 80px rgba(0,0,0,.8);
+      object-fit: contain;
+    }
+    .lb-close {
+      position: absolute; top: 20px; right: 24px;
+      background: rgba(255,255,255,.1); border: 1.5px solid rgba(255,255,255,.2);
+      color: #fff; font-size: 1.3rem;
+      width: 46px; height: 46px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: var(--transition);
+    }
+    .lb-close:hover { background: rgba(255,255,255,.25); }
+    .lb-nav {
+      position: absolute; top: 50%; transform: translateY(-50%);
+      background: rgba(255,255,255,.1); border: 1.5px solid rgba(255,255,255,.2);
+      color: #fff; font-size: 1.4rem;
+      width: 52px; height: 52px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: var(--transition);
+    }
+    .lb-nav:hover { background: rgba(255,255,255,.25); }
+    .lb-prev { left: 20px; }
+    .lb-next { right: 20px; }
+    .lb-caption {
+      position: absolute; bottom: 24px; left: 50%;
+      transform: translateX(-50%);
+      background: rgba(0,0,0,.6);
+      color: rgba(255,255,255,.9);
+      padding: 8px 20px; border-radius: 99px;
+      font-size: .82rem; font-family: var(--font-body);
+      white-space: nowrap; max-width: 90vw;
+    }
+    .lb-counter {
+      position: absolute; top: 24px; left: 24px;
+      color: rgba(255,255,255,.6);
+      font-size: .82rem; font-family: var(--font-body);
+    }
+
+    /* ── Category filter ─────────────────────────────── */
+    .gallery-filter-wrap {
+      display: flex; flex-wrap: wrap; gap: 10px;
+      justify-content: center;
+      margin-bottom: 40px;
+    }
+    .gal-filter {
+      padding: .45rem 1.2rem; border-radius: 99px;
+      border: 1.5px solid var(--beige);
+      background: var(--white); color: var(--text-mid);
+      font-size: .82rem; font-weight: 600; cursor: pointer;
+      transition: var(--transition);
+    }
+    .gal-filter.active, .gal-filter:hover {
+      background: var(--coffee-dark);
+      border-color: var(--coffee-dark);
+      color: var(--cream);
+    }
+
+    /* ── Video section ───────────────────────────────── */
+    .video-card {
+      background: var(--white);
+      border: 1px solid rgba(196,163,90,.12);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      transition: var(--transition);
+    }
+    .video-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+    }
+    .video-card-body { padding: 20px; }
+    .video-card-tag {
+      display: inline-block;
+      background: rgba(107,66,38,.1);
+      color: var(--coffee-mid);
+      font-size: .72rem; font-weight: 700;
+      letter-spacing: .06em; text-transform: uppercase;
+      padding: .25rem .75rem; border-radius: 99px;
+      margin-bottom: 10px;
+    }
+    .video-card-title {
+      font-family: var(--font-display);
+      font-size: 1.05rem; font-weight: 600;
+      color: var(--coffee-dark); line-height: 1.3;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Loading -->
+<div id="loading-screen">
+  <img src="assets/logo.jpeg" alt="SC" class="loading-logo" onerror="this.src='https://placehold.co/100x100/3D2B1F/F5F0E8?text=SC'"/>
+  <div class="loading-bar"><div class="loading-bar-fill"></div></div>
+</div>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg sticky-top">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">
+      <img src="assets/logo.jpeg" alt="Logo" onerror="this.src='https://placehold.co/48x48/3D2B1F/F5F0E8?text=SC'" />
+      <div><span class="brand-name">Sanareé Coffee</span><span class="brand-tagline">Premium Coffee Experience</span></div>
+    </a>
+    <div class="d-flex align-items-center gap-2 d-lg-none">
+      <button id="dark-toggle"></button>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+        <i class="bi bi-list" style="font-size:1.5rem;color:var(--coffee-dark)"></i>
+      </button>
+    </div>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-1">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="products.html">Menu</a></li>
+        <li class="nav-item"><a class="nav-link" href="education.html">Edukasi</a></li>
+        <li class="nav-item"><a class="nav-link active" href="gallery.html">Galeri</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">Tentang</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Kontak</a></li>
+      </ul>
+      <div class="d-none d-lg-flex align-items-center gap-3 ms-3">
+        <button id="dark-toggle"></button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- Page Hero -->
+<section class="page-hero">
+  <div class="container text-center reveal">
+    <p class="section-subtitle">Momen & Kenangan</p>
+    <h1 class="section-title mb-3">Galeri <span class="coffee-text">Sanareé Coffee</span></h1>
+    <div class="divider-line mx-auto mb-3"></div>
+    <p style="color:var(--text-light);max-width:500px;margin:0 auto">Lihat keindahan setiap sudut Sanareé Coffee — dari interior aesthetic, menu lezat, hingga momen spesial bersama pelanggan kami.</p>
+  </div>
+</section>
+
+<!-- ══════════════════ PHOTO GALLERY ══════════════════ -->
+<section class="section-pad" style="background:var(--cream)">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-subtitle">Foto</p>
+      <h2 class="section-title">Abadikan <span class="coffee-text">Setiap Momen</span></h2>
+      <div class="divider"></div>
+    </div>
+
+    <!-- Filter tabs -->
+    <div class="gallery-filter-wrap reveal">
+      <button class="gal-filter active" data-gal="all">Semua</button>
+      <button class="gal-filter" data-gal="interior"><i class="bi bi-house me-1"></i>Interior</button>
+      <button class="gal-filter" data-gal="menu"><i class="bi bi-cup-hot me-1"></i>Menu</button>
+      <button class="gal-filter" data-gal="barista"><i class="bi bi-person me-1"></i>Barista</button>
+      <button class="gal-filter" data-gal="customer"><i class="bi bi-people me-1"></i>Pelanggan</button>
+      <button class="gal-filter" data-gal="proses"><i class="bi bi-gear me-1"></i>Proses</button>
+    </div>
+
+    <!-- Masonry Gallery -->
+    <div class="gallery-grid reveal" id="gallery-masonry">
+
+      <!-- Interior -->
+      <div class="gallery-grid-item" data-gal-cat="interior" data-lb-src="https://images.unsplash.com/photo-1559925393-8be0ec4767c8?w=1200&q=90" data-lb-caption="Interior Utama Sanareé Coffee">
+        <img src="https://images.unsplash.com/photo-1559925393-8be0ec4767c8?w=600&q=80" alt="Interior" loading="lazy"/>
+        <div class="gallery-grid-overlay"><i class="bi bi-zoom-in"></i><span>Interior</span></div>
+      </div>
+
+      <div class="gallery-grid-item" data-gal-cat="menu" data-lb-src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=1200&q=90" data-lb-caption="Caramel Macchiato Signature">
+        <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=600&q=80" alt="Caramel Macchiato" loading="lazy"/>
+        <div class="gallery-grid-overlay"><i class="bi bi-zoom-in"></i><span>Menu</span></div>
+      </div>
+
+      <div class="gallery-grid-item" data-gal-cat="proses" data-lb-src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=1200&q=90" data-lb-caption="Proses Brewing V60">
+        <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=600&q=80" alt="Brewing" loading="lazy"/>
+        <div class="gallery-grid-overlay"><i class="bi bi-zoom-in"></i><span>Proses</span></div>
+      </div>
+
+      <div class="gallery-grid-item" data-gal-cat="interior" data-lb-src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=1200&q=90" data-lb-caption="Area Duduk Premium">
+        <img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=600&q=80" alt="Seating Area" loading="lazy"/>
+        <div class="gallery-grid-overlay"><i class="bi bi-zoom-in"></i><span>Interior</span></div>
+      </div>
+
+      <div class="gallery-grid-item" data-gal-cat="menu" data-lb-src="https://images.unsplash.com/photo-1546039907-7fa05f864c02?w=1200&q=90" data-lb-caption="Matcha Latte Premium">
+        <img src="https://images.unsplash.com/photo-1546039907-7fa05f864c02?w=600&q=80" alt="Matcha Latte" loading="lazy"/>
+        <div class="gallery-grid-overlay"><i class="bi bi-zoom-in"></i><span>Menu</span></div>
+      </div>
+
+      <div class="gallery-grid-item" data-gal-cat="barista" data-lb-src="https://images.unsplash.com/photo-1453614512568-c4024d13c247?w=1200&q=90" data-lb-caption="Barista Sanareé Coffee">
+        <img src="https://images.unsplash.com/photo-1453614512568-c4024d13c247?w=600&q=80" alt="Barista" loading="lazy"/>
+        <div class="gallery-grid-overlay"><i class="bi bi-zoom-in"></i><span>Barista</span></div>
+      </div>
+
+      <div class="gallery-grid-item" data-gal-cat="menu" data-lb-src="https://images.unsplash.com/photo-1557006021-b85faa2bc5e2?w=1200&q=90" data-lb-caption="Cappuccino dengan Latte Art">
+        <img src="https://images.unsplash.com/photo-1557006021-b85faa2bc5e2?w=600&q=80" alt="Cappuccino" loading="lazy"/>
+        <div class="gallery-grid-overlay"><i class="bi bi-zoom-in"></i><span>Menu</span></div>
+      </div>
+
+      <div class="gallery-grid-item" data-gal-cat="customer" data-lb-src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=1200&q=90" data-lb-caption="Pelanggan Menikmati Suasana">
+        <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=600&q=80" alt="Customer" loading="lazy"/>
+        <div class="gallery-grid-overlay"><i class="bi bi-zoom-in"></i><span>Pelanggan</span></div>
+      </div>
+
+      <div class="gallery-grid-item" data-gal-cat="proses" data-lb-src="https://images.unsplash.com/photo-1587049352846-4a222e784d38?w=1200&q=90" data-lb-caption="Biji Kopi Pilihan">
+        <img src="https://images.unsplash.com/photo-1587049352846-4a222e784d38?w=600&q=80" alt="Coffee Beans" loading="lazy"/>
+        <div class="gallery-grid-overlay"><i class="bi bi-zoom-in"></i><span>Proses</span></div>
+      </div>
+
+      <div class="gallery-grid-item" data-gal-cat="interior" data-lb-src="https://images.unsplash.com/photo-1600093463592-8e36ae95ef56?w=1200&q=90" data-lb-caption="Corner Aesthetic Sanareé">
+        <img src="https://images.unsplash.com/photo-1600093463592-8e36ae95ef56?w=600&q=80" alt="Corner" loading="lazy"/>
+        <div class="gallery-grid-overlay"><i class="bi bi-zoom-in"></i><span>Interior</span></div>
+      </div>
+
+      <div class="gallery-grid-item" data-gal-cat="menu" data-lb-src="https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?w=1200&q=90" data-lb-caption="Espresso Shot Perfect">
+        <img src="https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?w=600&q=80" alt="Espresso" loading="lazy"/>
+        <div class="gallery-grid-overlay"><i class="bi bi-zoom-in"></i><span>Menu</span></div>
+      </div>
+
+      <div class="gallery-grid-item" data-gal-cat="barista" data-lb-src="https://images.unsplash.com/photo-1542528180-a1208c5169a5?w=1200&q=90" data-lb-caption="Seni Latte Art">
+        <img src="https://images.unsplash.com/photo-1542528180-a1208c5169a5?w=600&q=80" alt="Latte Art" loading="lazy"/>
+        <div class="gallery-grid-overlay"><i class="bi bi-zoom-in"></i><span>Barista</span></div>
+      </div>
+
+      <div class="gallery-grid-item" data-gal-cat="menu" data-lb-src="https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?w=1200&q=90" data-lb-caption="Butter Croissant Freshly Baked">
+        <img src="https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?w=600&q=80" alt="Croissant" loading="lazy"/>
+        <div class="gallery-grid-overlay"><i class="bi bi-zoom-in"></i><span>Menu</span></div>
+      </div>
+
+      <div class="gallery-grid-item" data-gal-cat="customer" data-lb-src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?w=1200&q=90" data-lb-caption="Momen Bersama di Sanareé">
+        <img src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?w=600&q=80" alt="Together" loading="lazy"/>
+        <div class="gallery-grid-overlay"><i class="bi bi-zoom-in"></i><span>Pelanggan</span></div>
+      </div>
+
+      <div class="gallery-grid-item" data-gal-cat="proses" data-lb-src="https://images.unsplash.com/photo-1499781350541-7783f6c6a0c8?w=1200&q=90" data-lb-caption="Proses Roasting Biji Kopi">
+        <img src="https://images.unsplash.com/photo-1499781350541-7783f6c6a0c8?w=600&q=80" alt="Roasting" loading="lazy"/>
+        <div class="gallery-grid-overlay"><i class="bi bi-zoom-in"></i><span>Proses</span></div>
+      </div>
+
+      <div class="gallery-grid-item" data-gal-cat="interior" data-lb-src="https://images.unsplash.com/photo-1507914997893-03d4c60fea30?w=1200&q=90" data-lb-caption="Outdoor Seating Sanareé">
+        <img src="https://images.unsplash.com/photo-1507914997893-03d4c60fea30?w=600&q=80" alt="Outdoor" loading="lazy"/>
+        <div class="gallery-grid-overlay"><i class="bi bi-zoom-in"></i><span>Interior</span></div>
+      </div>
+
+      <div class="gallery-grid-item" data-gal-cat="menu" data-lb-src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=1200&q=90" data-lb-caption="New York Cheesecake">
+        <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=600&q=80" alt="Cheesecake" loading="lazy"/>
+        <div class="gallery-grid-overlay"><i class="bi bi-zoom-in"></i><span>Menu</span></div>
+      </div>
+
+      <div class="gallery-grid-item" data-gal-cat="barista" data-lb-src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=1200&q=90" data-lb-caption="Barista Meracik Kopi">
+        <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=600&q=80" alt="Barista Making Coffee" loading="lazy"/>
+        <div class="gallery-grid-overlay"><i class="bi bi-zoom-in"></i><span>Barista</span></div>
+      </div>
+
+    </div><!-- end gallery-masonry -->
+  </div>
+</section>
+
+<!-- ══════════════════ VIDEO GALLERY ══════════════════ -->
+<section class="section-pad" style="background:var(--beige)">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-subtitle">Video</p>
+      <h2 class="section-title">Tonton <span class="coffee-text">Proses Kami</span></h2>
+      <div class="divider"></div>
+    </div>
+    <div class="row g-4">
+
+      <div class="col-md-6 col-lg-4 reveal">
+        <div class="video-card">
+          <div class="video-wrap" style="padding-bottom:56.25%">
+            <iframe src="https://www.youtube.com/embed/3JmHJe1_hiQ?rel=0" title="Promo Sanareé Coffee" allowfullscreen loading="lazy"></iframe>
+          </div>
+          <div class="video-card-body">
+            <span class="video-card-tag">Promosi</span>
+            <div class="video-card-title">Sanareé Coffee — Premium Coffee Experience</div>
+            <p style="font-size:.83rem;color:var(--text-light);margin-top:8px;line-height:1.6">Temukan pengalaman kopi premium yang memanjakan indera di Sanareé Coffee.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4 reveal" style="transition-delay:.1s">
+        <div class="video-card">
+          <div class="video-wrap" style="padding-bottom:56.25%">
+            <iframe src="https://www.youtube.com/embed/ZGzLLR7JKWI?rel=0" title="Proses Roasting Kopi" allowfullscreen loading="lazy"></iframe>
+          </div>
+          <div class="video-card-body">
+            <span class="video-card-tag">Edukasi</span>
+            <div class="video-card-title">Proses Roasting Biji Kopi Specialty</div>
+            <p style="font-size:.83rem;color:var(--text-light);margin-top:8px;line-height:1.6">Saksikan bagaimana biji kopi hijau ditransformasi menjadi biji kopi roasted yang sempurna.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4 reveal" style="transition-delay:.2s">
+        <div class="video-card">
+          <div class="video-wrap" style="padding-bottom:56.25%">
+            <iframe src="https://www.youtube.com/embed/sh9xl3S8LLk?rel=0" title="Latte Art Tutorial" allowfullscreen loading="lazy"></iframe>
+          </div>
+          <div class="video-card-body">
+            <span class="video-card-tag">Tutorial</span>
+            <div class="video-card-title">Tutorial Latte Art untuk Pemula</div>
+            <p style="font-size:.83rem;color:var(--text-light);margin-top:8px;line-height:1.6">Pelajari teknik dasar latte art yang membuat kopi Anda semakin cantik dan instagrammable.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ INSTAGRAM CTA ══════════════════ -->
+<section class="section-pad-sm" style="background:var(--cream)">
+  <div class="container text-center reveal">
+    <div style="background:var(--white);border:1px solid rgba(196,163,90,.15);border-radius:var(--radius-xl);padding:48px 32px;max-width:600px;margin:0 auto">
+      <div style="width:64px;height:64px;background:linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:1.8rem;color:#fff">
+        <i class="bi bi-instagram"></i>
+      </div>
+      <h3 style="font-family:var(--font-display);color:var(--coffee-dark);font-size:1.5rem;margin-bottom:10px">Ikuti Kami di Instagram</h3>
+      <p style="color:var(--text-mid);margin-bottom:24px;font-size:.92rem">Tag kami <strong style="color:var(--coffee-mid)">@sanaree.coffee</strong> untuk chance ditampilkan di galeri kami! Bagikan momen kopi Anda bersama kami.</p>
+      <a href="https://instagram.com" target="_blank" rel="noopener" class="btn-primary-custom" style="text-decoration:none">
+        <i class="bi bi-instagram"></i> @sanaree.coffee
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Full Lightbox -->
+<div class="lightbox-full" id="lb-full">
+  <button class="lb-close" id="lb-close"><i class="bi bi-x-lg"></i></button>
+  <button class="lb-nav lb-prev" id="lb-prev"><i class="bi bi-chevron-left"></i></button>
+  <img class="lightbox-full-img" id="lb-img" src="" alt="" />
+  <button class="lb-nav lb-next" id="lb-next"><i class="bi bi-chevron-right"></i></button>
+  <div class="lb-caption" id="lb-caption"></div>
+  <div class="lb-counter" id="lb-counter"></div>
+</div>
+
+<!-- Footer -->
+<footer>
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-4">
+        <div class="footer-brand">
+          <img src="assets/logo.jpeg" alt="Sanareé Coffee" onerror="this.src='https://placehold.co/56x56/F5F0E8/3D2B1F?text=SC'" />
+          <div class="footer-brand-name">Sanareé Coffee</div>
+          <div class="footer-tagline">Premium Coffee Experience</div>
+        </div>
+        <p class="footer-desc">Menghadirkan kopi premium berkualitas tinggi dengan suasana yang hangat dan aesthetic.</p>
+        <div class="footer-socials">
+          <a href="#" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+          <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+          <a href="#" aria-label="TikTok"><i class="bi bi-tiktok"></i></a>
+          <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+          <a href="#" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-2">
+        <div class="footer-title">Navigasi</div>
+        <ul class="footer-links">
+          <li><a href="index.html"><i class="bi bi-chevron-right"></i>Home</a></li>
+          <li><a href="products.html"><i class="bi bi-chevron-right"></i>Menu</a></li>
+          <li><a href="education.html"><i class="bi bi-chevron-right"></i>Edukasi</a></li>
+          <li><a href="gallery.html"><i class="bi bi-chevron-right"></i>Galeri</a></li>
+          <li><a href="about.html"><i class="bi bi-chevron-right"></i>Tentang</a></li>
+          <li><a href="contact.html"><i class="bi bi-chevron-right"></i>Kontak</a></li>
+        </ul>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="footer-title">Kategori Galeri</div>
+        <ul class="footer-links">
+          <li><a href="#" onclick="filterGallery('interior')"><i class="bi bi-house"></i>Interior</a></li>
+          <li><a href="#" onclick="filterGallery('menu')"><i class="bi bi-cup-hot"></i>Menu & Minuman</a></li>
+          <li><a href="#" onclick="filterGallery('barista')"><i class="bi bi-person"></i>Barista</a></li>
+          <li><a href="#" onclick="filterGallery('customer')"><i class="bi bi-people"></i>Pelanggan</a></li>
+          <li><a href="#" onclick="filterGallery('proses')"><i class="bi bi-gear"></i>Proses Brewing</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-3">
+        <div class="footer-title">Kontak</div>
+        <div class="footer-contact-item"><i class="bi bi-geo-alt-fill"></i><span>Jl. Kopi Nusantara No. 88, Karawang, Jawa Barat</span></div>
+        <div class="footer-contact-item"><i class="bi bi-telephone-fill"></i><span>+62 812-3456-7890</span></div>
+        <div class="footer-contact-item"><i class="bi bi-envelope-fill"></i><span>hello@sanaree.coffee</span></div>
+        <div class="footer-contact-item"><i class="bi bi-clock-fill"></i><span>Sen–Jum 07.00–22.00</span></div>
+      </div>
+    </div>
+  </div>
+  <hr class="footer-divider" />
+  <div class="container">
+    <div class="footer-bottom">
+      <span>&copy; 2025 Sanareé Coffee. All rights reserved.</span>
+      <span>Made with <i class="bi bi-heart-fill" style="color:#E74C3C;font-size:.8rem"></i> for coffee lovers</span>
+    </div>
+  </div>
+</footer>
+
+<button id="back-to-top"><i class="bi bi-chevron-up"></i></button>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
+<script>
+  /* ── Gallery Filter ───────────────────────────────── */
+  const galFilters = document.querySelectorAll('.gal-filter');
+  const galItems   = document.querySelectorAll('.gallery-grid-item');
+
+  function filterGallery(cat) {
+    galFilters.forEach(f => f.classList.toggle('active', f.getAttribute('data-gal') === cat));
+    galItems.forEach(item => {
+      const match = cat === 'all' || item.getAttribute('data-gal-cat') === cat;
+      item.style.transition = 'opacity .3s, transform .3s';
+      item.style.opacity    = match ? '1' : '0';
+      item.style.transform  = match ? 'scale(1)' : 'scale(.92)';
+      setTimeout(() => {
+        if (item.style.opacity === '0') item.style.display = 'none';
+        else item.style.display = '';
+      }, 300);
+    });
+    return false;
+  }
+
+  galFilters.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterGallery(btn.getAttribute('data-gal'));
+    });
+  });
+
+  /* ── Lightbox ─────────────────────────────────────── */
+  let lbImages = [];
+  let lbIndex  = 0;
+
+  galItems.forEach((item, i) => {
+    item.addEventListener('click', () => openLightbox(i));
+  });
+
+  function buildImageList() {
+    lbImages = Array.from(galItems)
+      .filter(el => el.style.display !== 'none' && el.style.opacity !== '0')
+      .map(el => ({
+        src:     el.getAttribute('data-lb-src') || el.querySelector('img').src,
+        caption: el.getAttribute('data-lb-caption') || ''
+      }));
+  }
+
+  function openLightbox(idx) {
+    buildImageList();
+    // Map absolute index to filtered list index
+    const src = galItems[idx].getAttribute('data-lb-src') || galItems[idx].querySelector('img').src;
+    lbIndex = lbImages.findIndex(img => img.src === src);
+    if (lbIndex === -1) lbIndex = 0;
+    showLbImage();
+    document.getElementById('lb-full').classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function showLbImage() {
+    const img = document.getElementById('lb-img');
+    const cap = document.getElementById('lb-caption');
+    const ctr = document.getElementById('lb-counter');
+    img.style.opacity = '0';
+    img.style.transform = 'scale(.96)';
+    setTimeout(() => {
+      img.src = lbImages[lbIndex].src;
+      cap.textContent = lbImages[lbIndex].caption;
+      ctr.textContent = (lbIndex + 1) + ' / ' + lbImages.length;
+      img.style.transition = 'opacity .3s, transform .3s';
+      img.style.opacity = '1';
+      img.style.transform = 'scale(1)';
+    }, 120);
+  }
+
+  document.getElementById('lb-close').addEventListener('click', closeLightbox);
+  document.getElementById('lb-prev').addEventListener('click', () => {
+    lbIndex = (lbIndex - 1 + lbImages.length) % lbImages.length;
+    showLbImage();
+  });
+  document.getElementById('lb-next').addEventListener('click', () => {
+    lbIndex = (lbIndex + 1) % lbImages.length;
+    showLbImage();
+  });
+  document.getElementById('lb-full').addEventListener('click', e => {
+    if (e.target === document.getElementById('lb-full')) closeLightbox();
+  });
+  document.addEventListener('keydown', e => {
+    const lb = document.getElementById('lb-full');
+    if (!lb.classList.contains('active')) return;
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowLeft')  { lbIndex = (lbIndex - 1 + lbImages.length) % lbImages.length; showLbImage(); }
+    if (e.key === 'ArrowRight') { lbIndex = (lbIndex + 1) % lbImages.length; showLbImage(); }
+  });
+
+  function closeLightbox() {
+    document.getElementById('lb-full').classList.remove('active');
+    document.body.style.overflow = '';
+  }
+</script>
+</body>
+</html>

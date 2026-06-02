@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Edukasi Kopi — Sanareé Coffee</title>
+  <link rel="icon" href="assets/logo.jpeg" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .article-detail { display:none; }
+    .article-detail.active { display:block; }
+    .article-grid.hidden { display:none; }
+    .back-btn { cursor:pointer; }
+    .detail-header { background:linear-gradient(135deg,var(--beige),var(--cream)); padding:60px 0 48px; }
+    .detail-body { padding:56px 0 80px; }
+    .detail-body p { color:var(--text-mid); line-height:1.9; margin-bottom:20px; font-size:.96rem; }
+    .detail-body h3 { font-family:var(--font-display); color:var(--coffee-dark); margin:36px 0 14px; font-size:1.35rem; }
+    .detail-body ul { color:var(--text-mid); padding-left:20px; line-height:2; font-size:.95rem; margin-bottom:20px; }
+    .detail-body .highlight-box { background:rgba(107,66,38,.06); border-left:4px solid var(--coffee-mid); border-radius:0 var(--radius-md) var(--radius-md) 0; padding:20px 24px; margin:28px 0; }
+    .sidebar-card { background:var(--white); border:1px solid rgba(196,163,90,.12); border-radius:var(--radius-lg); padding:24px; margin-bottom:20px; }
+    .sidebar-card-title { font-family:var(--font-display); font-size:1rem; font-weight:700; color:var(--coffee-dark); margin-bottom:16px; }
+    .sidebar-cat-item { display:flex; align-items:center; justify-content:space-between; padding:10px 0; border-bottom:1px solid var(--beige); font-size:.87rem; color:var(--text-mid); cursor:pointer; transition:color .2s; }
+    .sidebar-cat-item:last-child { border-bottom:none; }
+    .sidebar-cat-item:hover { color:var(--coffee-mid); }
+    .sidebar-cat-badge { background:rgba(107,66,38,.1); color:var(--coffee-mid); font-size:.72rem; font-weight:700; padding:.2rem .6rem; border-radius:99px; }
+    .article-read-progress { position:fixed; top:0; left:0; height:3px; background:linear-gradient(90deg,var(--gold),var(--sage)); z-index:9999; transition:width .1s; }
+  </style>
+</head>
+<body>
+
+<div id="loading-screen">
+  <img src="assets/logo.jpeg" alt="SC" class="loading-logo" onerror="this.src='https://placehold.co/100x100/3D2B1F/F5F0E8?text=SC'"/>
+  <div class="loading-bar"><div class="loading-bar-fill"></div></div>
+</div>
+
+<div class="article-read-progress" id="read-progress" style="width:0"></div>
+
+<nav class="navbar navbar-expand-lg sticky-top">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">
+      <img src="assets/logo.jpeg" alt="Logo" onerror="this.src='https://placehold.co/48x48/3D2B1F/F5F0E8?text=SC'" />
+      <div><span class="brand-name">Sanareé Coffee</span><span class="brand-tagline">Premium Coffee Experience</span></div>
+    </a>
+    <div class="d-flex align-items-center gap-2 d-lg-none">
+      <button id="dark-toggle"></button>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+        <i class="bi bi-list" style="font-size:1.5rem;color:var(--coffee-dark)"></i>
+      </button>
+    </div>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-1">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="products.html">Menu</a></li>
+        <li class="nav-item"><a class="nav-link active" href="education.html">Edukasi</a></li>
+        <li class="nav-item"><a class="nav-link" href="gallery.html">Galeri</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">Tentang</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Kontak</a></li>
+      </ul>
+      <div class="d-none d-lg-flex align-items-center gap-3 ms-3"><button id="dark-toggle"></button></div>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════════ ARTICLE GRID (default view) ═══════════ -->
+<div class="article-grid" id="article-grid">
+  <section class="page-hero">
+    <div class="container text-center reveal">
+      <p class="section-subtitle">Dunia Perkopian</p>
+      <h1 class="section-title mb-3">Edukasi <span class="coffee-text">Kopi</span></h1>
+      <div class="divider-line mx-auto mb-3"></div>
+      <p style="color:var(--text-light);max-width:500px;margin:0 auto">Perluas pengetahuan Anda tentang kopi — dari biji hingga cangkir — dengan artikel informatif dari para ahli kami.</p>
+    </div>
+  </section>
+
+  <section class="section-pad" style="background:var(--cream)">
+    <div class="container">
+      <div class="row g-5">
+        <!-- Main articles -->
+        <div class="col-lg-8">
+          <div class="row g-4">
+
+            <div class="col-12 reveal">
+              <div class="article-card" style="flex-direction:row;max-height:220px" onclick="showArticle('biji-kopi')">
+                <div class="article-img" style="width:280px;flex-shrink:0">
+                  <img src="assets/biji.jpg" alt="Biji Kopi" style="height:220px"/>
+                  <span class="article-tag">Pengetahuan Kopi</span>
+                </div>
+                <div class="article-body" style="cursor:pointer">
+                  <div class="article-meta"><span><i class="bi bi-calendar3 me-1"></i>12 Jan 2025</span><span><i class="bi bi-clock me-1"></i>8 menit baca</span></div>
+                  <div class="article-title">Mengenal Jenis-Jenis Biji Kopi: Arabica, Robusta, dan Liberica</div>
+                  <div class="article-excerpt">Biji kopi yang Anda nikmati setiap hari memiliki cerita panjang dari berbagai penjuru dunia. Ketahui perbedaan utama antara Arabica yang lembut, Robusta yang kuat, dan Liberica yang unik...</div>
+                  <div class="article-footer"><span class="btn-outline-custom" style="font-size:.82rem;padding:.4rem 1rem">Baca Selengkapnya <i class="bi bi-arrow-right ms-1"></i></span></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-6 reveal" style="transition-delay:.1s">
+              <div class="article-card" onclick="showArticle('manfaat-kopi')">
+                <div class="article-img"><img src="assets/kesehatan.jpg" alt="Manfaat Kopi"/><span class="article-tag">Kesehatan</span></div>
+                <div class="article-body">
+                  <div class="article-meta"><span><i class="bi bi-calendar3 me-1"></i>5 Feb 2025</span><span><i class="bi bi-clock me-1"></i>6 menit</span></div>
+                  <div class="article-title">Manfaat Minum Kopi untuk Kesehatan dan Produktivitas</div>
+                  <div class="article-excerpt">Kopi bukan sekadar minuman. Berbagai penelitian ilmiah membuktikan manfaat luar biasa dari konsumsi kopi yang bijak untuk kesehatan dan produktivitas Anda...</div>
+                  <div class="article-footer"><span class="btn-outline-custom" style="font-size:.82rem;padding:.4rem 1rem">Baca Selengkapnya <i class="bi bi-arrow-right ms-1"></i></span></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-6 reveal" style="transition-delay:.2s">
+              <div class="article-card" onclick="showArticle('teknik-brewing')">
+                <div class="article-img"><img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=400&q=80" alt="Brewing"/><span class="article-tag">Teknik Brewing</span></div>
+                <div class="article-body">
+                  <div class="article-meta"><span><i class="bi bi-calendar3 me-1"></i>18 Mar 2025</span><span><i class="bi bi-clock me-1"></i>10 menit</span></div>
+                  <div class="article-title">Teknik Brewing Kopi: V60, French Press, Espresso & Cold Brew</div>
+                  <div class="article-excerpt">Cara Anda menyeduh kopi sangat mempengaruhi rasa akhir di cangkir. Pelajari berbagai teknik brewing populer dan temukan metode yang paling cocok untuk Anda...</div>
+                  <div class="article-footer"><span class="btn-outline-custom" style="font-size:.82rem;padding:.4rem 1rem">Baca Selengkapnya <i class="bi bi-arrow-right ms-1"></i></span></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12 reveal" style="transition-delay:.3s">
+              <div class="article-card" style="flex-direction:row;max-height:220px" onclick="showArticle('bisnis-coffee')">
+                <div class="article-img" style="width:280px;flex-shrink:0">
+                  <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=400&q=80" alt="Bisnis Coffee" style="height:220px"/>
+                  <span class="article-tag">Bisnis</span>
+                </div>
+                <div class="article-body" style="cursor:pointer">
+                  <div class="article-meta"><span><i class="bi bi-calendar3 me-1"></i>2 Apr 2025</span><span><i class="bi bi-clock me-1"></i>12 menit baca</span></div>
+                  <div class="article-title">Strategi Bisnis Coffee Shop Modern di Era Digital</div>
+                  <div class="article-excerpt">Membangun coffee shop sukses di era digital memerlukan lebih dari sekadar kopi enak. Pelajari strategi branding, digital marketing, dan customer experience yang efektif...</div>
+                  <div class="article-footer"><span class="btn-outline-custom" style="font-size:.82rem;padding:.4rem 1rem">Baca Selengkapnya <i class="bi bi-arrow-right ms-1"></i></span></div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="col-lg-4 reveal-right">
+          <div class="sidebar-card">
+            <div class="sidebar-card-title"><i class="bi bi-grid me-2" style="color:var(--gold)"></i>Kategori Artikel</div>
+            <div class="sidebar-cat-item" onclick="showArticle('biji-kopi')"><span><i class="bi bi-circle-fill me-2" style="font-size:.5rem;color:var(--coffee-mid)"></i>Pengetahuan Kopi</span><span class="sidebar-cat-badge">3</span></div>
+            <div class="sidebar-cat-item" onclick="showArticle('manfaat-kopi')"><span><i class="bi bi-circle-fill me-2" style="font-size:.5rem;color:var(--sage-dark)"></i>Kesehatan</span><span class="sidebar-cat-badge">2</span></div>
+            <div class="sidebar-cat-item" onclick="showArticle('teknik-brewing')"><span><i class="bi bi-circle-fill me-2" style="font-size:.5rem;color:var(--gold)"></i>Teknik Brewing</span><span class="sidebar-cat-badge">4</span></div>
+            <div class="sidebar-cat-item" onclick="showArticle('bisnis-coffee')"><span><i class="bi bi-circle-fill me-2" style="font-size:.5rem;color:var(--coffee-light)"></i>Bisnis & Marketing</span><span class="sidebar-cat-badge">2</span></div>
+          </div>
+          <div class="sidebar-card">
+            <div class="sidebar-card-title"><i class="bi bi-fire me-2" style="color:var(--gold)"></i>Artikel Populer</div>
+            <div style="display:flex;flex-direction:column;gap:14px">
+              <div onclick="showArticle('biji-kopi')" style="cursor:pointer;display:flex;gap:12px;align-items:center">
+                <img src="https://images.unsplash.com/photo-1587049352846-4a222e784d38?w=80&q=70" style="width:56px;height:56px;object-fit:cover;border-radius:var(--radius-sm)" alt=""/>
+                <div><div style="font-size:.83rem;font-weight:600;color:var(--coffee-dark);line-height:1.3">Mengenal Jenis-Jenis Biji Kopi</div><div style="font-size:.75rem;color:var(--text-light)">12 Jan 2025</div></div>
+              </div>
+              <div onclick="showArticle('teknik-brewing')" style="cursor:pointer;display:flex;gap:12px;align-items:center">
+                <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=80&q=70" style="width:56px;height:56px;object-fit:cover;border-radius:var(--radius-sm)" alt=""/>
+                <div><div style="font-size:.83rem;font-weight:600;color:var(--coffee-dark);line-height:1.3">Teknik Brewing Kopi</div><div style="font-size:.75rem;color:var(--text-light)">18 Mar 2025</div></div>
+              </div>
+              <div onclick="showArticle('bisnis-coffee')" style="cursor:pointer;display:flex;gap:12px;align-items:center">
+                <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=80&q=70" style="width:56px;height:56px;object-fit:cover;border-radius:var(--radius-sm)" alt=""/>
+                <div><div style="font-size:.83rem;font-weight:600;color:var(--coffee-dark);line-height:1.3">Strategi Bisnis Coffee Shop Modern</div><div style="font-size:.75rem;color:var(--text-light)">2 Apr 2025</div></div>
+              </div>
+            </div>
+          </div>
+          <div class="sidebar-card" style="background:linear-gradient(135deg,var(--coffee-dark),#5A3010);border:none">
+            <div class="sidebar-card-title" style="color:var(--gold)"><i class="bi bi-cup-hot-fill me-2"></i>Coba Menu Kami</div>
+            <p style="font-size:.85rem;color:rgba(245,240,232,.75);line-height:1.7;margin-bottom:16px">Terapkan pengetahuan kopi Anda dengan mencoba berbagai varian kopi premium di Sanareé!</p>
+            <a href="products.html" class="btn-gold" style="text-decoration:none;font-size:.85rem;padding:.6rem 1.2rem"><i class="bi bi-arrow-right me-1"></i>Lihat Menu</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ═══════════ ARTICLE DETAIL VIEWS ═══════════ -->
+
+<!-- Artikel 1: Biji Kopi -->
+<div class="article-detail" id="detail-biji-kopi">
+  <div class="detail-header">
+    <div class="container">
+      <button class="btn-outline-custom back-btn mb-4" onclick="hideArticle()"><i class="bi bi-arrow-left me-2"></i>Kembali ke Artikel</button>
+      <span class="article-tag" style="position:static;display:inline-block;margin-bottom:14px">Pengetahuan Kopi</span>
+      <h1 style="font-family:var(--font-display);font-size:clamp(1.8rem,4vw,2.8rem);color:var(--coffee-dark);max-width:700px;line-height:1.2;margin-bottom:16px">Mengenal Jenis-Jenis Biji Kopi: Arabica, Robusta, dan Liberica</h1>
+      <div style="display:flex;gap:20px;flex-wrap:wrap;color:var(--text-light);font-size:.85rem">
+        <span><i class="bi bi-person-fill me-1"></i>Tim Sanareé Coffee</span>
+        <span><i class="bi bi-calendar3 me-1"></i>12 Januari 2025</span>
+        <span><i class="bi bi-clock me-1"></i>8 menit baca</span>
+      </div>
+    </div>
+  </div>
+  <div class="detail-body">
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-lg-8">
+          <img src="https://images.unsplash.com/photo-1587049352846-4a222e784d38?w=800&q=80" alt="Biji Kopi" style="width:100%;height:380px;object-fit:cover;border-radius:var(--radius-lg);margin-bottom:36px"/>
+          <p>Di balik setiap cangkir kopi yang Anda nikmati, terdapat perjalanan panjang dari biji kopi yang dipilih dengan cermat. Memahami jenis-jenis biji kopi adalah langkah pertama untuk menghargai kompleksitas dan keindahan dunia perkopian.</p>
+          <div class="highlight-box"><strong style="color:var(--coffee-mid)">Tahukah Anda?</strong> Kopi adalah komoditas perdagangan terbesar kedua di dunia setelah minyak bumi, dengan lebih dari 70 negara memproduksi kopi secara komersial.</div>
+          <h3>☕ Arabica (Coffea Arabica)</h3>
+          <p>Arabica adalah jenis kopi yang paling populer dan menyumbang sekitar 60-70% produksi kopi dunia. Tanaman ini berasal dari Ethiopia dan tumbuh subur di ketinggian 1.000-2.000 meter di atas permukaan laut.</p>
+          <p><strong>Karakteristik Arabica:</strong></p>
+          <ul>
+            <li>Rasa yang lebih lembut, halus, dan kompleks dengan keasaman yang lebih tinggi</li>
+            <li>Aroma yang kaya dengan nuansa buah, bunga, dan cokelat</li>
+            <li>Kandungan kafein lebih rendah (sekitar 1.2-1.5%)</li>
+            <li>Harga lebih mahal karena perawatan lebih sulit</li>
+            <li>Contoh populer: Gayo (Aceh), Toraja (Sulawesi), Flores Bajawa</li>
+          </ul>
+          <h3>💪 Robusta (Coffea Canephora)</h3>
+          <p>Robusta adalah jenis kopi kedua paling populer, menyumbang sekitar 30-40% produksi kopi dunia. Namanya mencerminkan sifatnya yang lebih kuat dan tahan terhadap penyakit.</p>
+          <p><strong>Karakteristik Robusta:</strong></p>
+          <ul>
+            <li>Rasa yang lebih kuat, pahit, dan earthy dengan body yang lebih tebal</li>
+            <li>Kandungan kafein 2x lebih tinggi dari Arabica (sekitar 2-3%)</li>
+            <li>Lebih tahan terhadap hama dan penyakit</li>
+            <li>Harga lebih terjangkau, sering digunakan untuk espresso blend</li>
+            <li>Contoh populer: Kopi Lampung, Kopi Temanggung</li>
+          </ul>
+          <h3>🌿 Liberica (Coffea Liberica)</h3>
+          <p>Liberica adalah jenis kopi yang paling jarang ditemukan, hanya menyumbang sekitar 2% produksi kopi dunia. Jenis ini paling banyak ditemukan di Filipina, Malaysia, dan beberapa daerah di Indonesia.</p>
+          <p><strong>Karakteristik Liberica:</strong></p>
+          <ul>
+            <li>Rasa yang sangat unik dengan nuansa kayu, asap, dan buah tropis</li>
+            <li>Biji kopi yang lebih besar dibanding Arabica dan Robusta</li>
+            <li>Aroma yang khas dan sangat berbeda dari jenis lainnya</li>
+            <li>Populer di Malaysia dengan sebutan "Kopi Kapas"</li>
+          </ul>
+          <div class="highlight-box" style="background:rgba(138,158,126,.1);border-left-color:var(--sage-dark)"><strong style="color:var(--sage-dark)">Tips dari Barista Sanareé:</strong> Jika Anda baru memulai perjalanan kopi, mulailah dengan Arabica single origin untuk merasakan kompleksitas rasa yang sesungguhnya. Setiap daerah penghasil kopi memiliki profil rasa unik yang mencerminkan terroir-nya.</div>
+        </div>
+        <div class="col-lg-4">
+          <div class="sidebar-card">
+            <div class="sidebar-card-title">Artikel Terkait</div>
+            <div style="display:flex;flex-direction:column;gap:14px">
+              <div onclick="showArticle('teknik-brewing')" style="cursor:pointer;display:flex;gap:12px;align-items:center">
+                <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=80&q=70" style="width:56px;height:56px;object-fit:cover;border-radius:var(--radius-sm)" alt=""/>
+                <div><div style="font-size:.83rem;font-weight:600;color:var(--coffee-dark);line-height:1.3">Teknik Brewing Kopi</div><div style="font-size:.75rem;color:var(--text-light)">Baca Selengkapnya →</div></div>
+              </div>
+              <div onclick="showArticle('manfaat-kopi')" style="cursor:pointer;display:flex;gap:12px;align-items:center">
+                <img src="https://images.unsplash.com/photo-1542988010-6df1c0dae09f?w=80&q=70" style="width:56px;height:56px;object-fit:cover;border-radius:var(--radius-sm)" alt=""/>
+                <div><div style="font-size:.83rem;font-weight:600;color:var(--coffee-dark);line-height:1.3">Manfaat Minum Kopi</div><div style="font-size:.75rem;color:var(--text-light)">Baca Selengkapnya →</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Artikel 2: Manfaat Kopi -->
+<div class="article-detail" id="detail-manfaat-kopi">
+  <div class="detail-header">
+    <div class="container">
+      <button class="btn-outline-custom back-btn mb-4" onclick="hideArticle()"><i class="bi bi-arrow-left me-2"></i>Kembali ke Artikel</button>
+      <span class="article-tag" style="position:static;display:inline-block;margin-bottom:14px">Kesehatan</span>
+      <h1 style="font-family:var(--font-display);font-size:clamp(1.8rem,4vw,2.8rem);color:var(--coffee-dark);max-width:700px;line-height:1.2;margin-bottom:16px">Manfaat Minum Kopi untuk Kesehatan dan Produktivitas</h1>
+      <div style="display:flex;gap:20px;flex-wrap:wrap;color:var(--text-light);font-size:.85rem">
+        <span><i class="bi bi-person-fill me-1"></i>Tim Sanareé Coffee</span><span><i class="bi bi-calendar3 me-1"></i>5 Februari 2025</span><span><i class="bi bi-clock me-1"></i>6 menit baca</span>
+      </div>
+    </div>
+  </div>
+  <div class="detail-body">
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-lg-8">
+          <img src="https://images.unsplash.com/photo-1542988010-6df1c0dae09f?w=800&q=80" alt="Manfaat Kopi" style="width:100%;height:380px;object-fit:cover;border-radius:var(--radius-lg);margin-bottom:36px"/>
+          <p>Kopi telah menjadi bagian tak terpisahkan dari rutinitas harian miliaran orang di seluruh dunia. Namun tahukah Anda bahwa di balik cita rasa yang nikmat, kopi juga menyimpan beragam manfaat kesehatan yang didukung oleh penelitian ilmiah?</p>
+          <h3>🧠 1. Meningkatkan Fokus dan Konsentrasi</h3>
+          <p>Kafein dalam kopi bekerja dengan memblokir adenosin, neurotransmitter yang menyebabkan rasa kantuk. Ini meningkatkan kadar dopamin dan norepinefrin di otak, yang secara langsung meningkatkan konsentrasi, kewaspadaan, dan fungsi kognitif.</p>
+          <ul>
+            <li>Meningkatkan waktu reaksi hingga 10-15%</li>
+            <li>Memperbaiki memori jangka pendek</li>
+            <li>Meningkatkan kemampuan logis dan analitis</li>
+          </ul>
+          <h3>🛡️ 2. Kaya Antioksidan</h3>
+          <p>Kopi adalah salah satu sumber antioksidan terbesar dalam diet orang modern. Antioksidan membantu melawan radikal bebas yang dapat merusak sel-sel tubuh dan menyebabkan berbagai penyakit kronis.</p>
+          <div class="highlight-box"><strong style="color:var(--coffee-mid)">Fakta Ilmiah:</strong> Sebuah studi menunjukkan bahwa banyak orang mendapatkan lebih banyak antioksidan dari kopi dibandingkan dari buah-buahan dan sayuran. Antioksidan utama dalam kopi termasuk chlorogenic acid, quinines, dan melanoidins.</div>
+          <h3>⚡ 3. Meningkatkan Energi dan Performa Fisik</h3>
+          <p>Kafein terbukti dapat meningkatkan performa fisik rata-rata 11-12%. Ini karena kafein memecah lemak tubuh dan menjadikannya bahan bakar untuk aktivitas fisik, sekaligus meningkatkan kadar adrenalin dalam darah.</p>
+          <h3>❤️ 4. Manfaat Kesehatan Lainnya</h3>
+          <ul>
+            <li><strong>Menurunkan risiko diabetes tipe 2</strong> — Peminum kopi reguler memiliki risiko 25-51% lebih rendah</li>
+            <li><strong>Melindungi hati</strong> — Kopi dapat mencegah sirosis hati hingga 80%</li>
+            <li><strong>Mengurangi risiko depresi</strong> — Terutama pada wanita, risiko turun hingga 20%</li>
+            <li><strong>Melindungi otak</strong> — Mengurangi risiko Alzheimer dan Parkinson</li>
+          </ul>
+          <div class="highlight-box" style="background:rgba(138,158,126,.1);border-left-color:var(--sage-dark)"><strong style="color:var(--sage-dark)">⚠️ Catatan Penting:</strong> Manfaat optimal diperoleh dari konsumsi 2-4 cangkir per hari. Konsumsi berlebihan dapat menyebabkan kecemasan, gangguan tidur, dan masalah pencernaan. Hindari kopi jika Anda memiliki kondisi medis tertentu.</div>
+        </div>
+        <div class="col-lg-4">
+          <div class="sidebar-card">
+            <div class="sidebar-card-title">Artikel Terkait</div>
+            <div style="display:flex;flex-direction:column;gap:14px">
+              <div onclick="showArticle('biji-kopi')" style="cursor:pointer;display:flex;gap:12px;align-items:center">
+                <img src="https://images.unsplash.com/photo-1587049352846-4a222e784d38?w=80&q=70" style="width:56px;height:56px;object-fit:cover;border-radius:var(--radius-sm)" alt=""/>
+                <div><div style="font-size:.83rem;font-weight:600;color:var(--coffee-dark);line-height:1.3">Mengenal Jenis Biji Kopi</div><div style="font-size:.75rem;color:var(--text-light)">Baca Selengkapnya →</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Artikel 3: Teknik Brewing -->
+<div class="article-detail" id="detail-teknik-brewing">
+  <div class="detail-header">
+    <div class="container">
+      <button class="btn-outline-custom back-btn mb-4" onclick="hideArticle()"><i class="bi bi-arrow-left me-2"></i>Kembali ke Artikel</button>
+      <span class="article-tag" style="position:static;display:inline-block;margin-bottom:14px">Teknik Brewing</span>
+      <h1 style="font-family:var(--font-display);font-size:clamp(1.8rem,4vw,2.8rem);color:var(--coffee-dark);max-width:700px;line-height:1.2;margin-bottom:16px">Teknik Brewing Kopi: V60, French Press, Espresso & Cold Brew</h1>
+      <div style="display:flex;gap:20px;flex-wrap:wrap;color:var(--text-light);font-size:.85rem">
+        <span><i class="bi bi-person-fill me-1"></i>Tim Sanareé Coffee</span><span><i class="bi bi-calendar3 me-1"></i>18 Maret 2025</span><span><i class="bi bi-clock me-1"></i>10 menit baca</span>
+      </div>
+    </div>
+  </div>
+  <div class="detail-body">
+    <div class="container">
+      <div class="col-lg-8">
+        <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=800&q=80" alt="Brewing" style="width:100%;height:380px;object-fit:cover;border-radius:var(--radius-lg);margin-bottom:36px"/>
+        <p>Seni menyeduh kopi adalah tentang ekstraksi — bagaimana Anda mengekstrak senyawa rasa dari biji kopi ke dalam air. Setiap metode menghasilkan profil rasa yang berbeda, dan memilih metode yang tepat adalah kunci untuk mendapatkan secangkir kopi sempurna.</p>
+        <h3>☁️ 1. V60 Pour Over</h3>
+        <p>V60 adalah metode pour over yang menggunakan dripper berbentuk kerucut dengan alur spiral. Metode ini memungkinkan kontrol penuh terhadap setiap aspek penyeduhan.</p>
+        <ul><li>Hasil: Rasa bersih, jernih, dengan nuansa rasa yang kompleks</li><li>Waktu: 3-4 menit</li><li>Tingkat kesulitan: ⭐⭐⭐</li><li>Ideal untuk: Arabica single origin berkualitas tinggi</li></ul>
+        <h3>🫗 2. French Press</h3>
+        <p>French Press adalah metode immersion brewing di mana kopi terendam dalam air panas untuk waktu tertentu. Tidak menggunakan filter kertas, sehingga menghasilkan kopi dengan body yang lebih tebal.</p>
+        <ul><li>Hasil: Body tebal, kaya, dengan sedikit sedimen</li><li>Waktu: 4-5 menit</li><li>Tingkat kesulitan: ⭐⭐</li><li>Ideal untuk: Kopi blend atau single origin dengan body berat</li></ul>
+        <h3>☕ 3. Espresso</h3>
+        <p>Espresso adalah metode pressure brewing yang mengekstrak kopi dengan sangat cepat menggunakan air bertekanan tinggi (9 bar). Ini adalah dasar dari kebanyakan minuman kopi populer.</p>
+        <div class="highlight-box"><strong style="color:var(--coffee-mid)">Rahasia Espresso Sempurna:</strong> Perhatikan "the rule of thirds" — 1/3 mesin, 1/3 grind, 1/3 tamping. Ketiga faktor ini harus seimbang untuk menghasilkan espresso dengan crema sempurna.</div>
+        <ul><li>Hasil: Concentrated shot, crema keemasan, rasa intense</li><li>Waktu: 25-30 detik</li><li>Tingkat kesulitan: ⭐⭐⭐⭐⭐</li></ul>
+        <h3>🧊 4. Cold Brew</h3>
+        <p>Cold brew adalah metode penyeduhan dengan air dingin atau suhu ruang dalam waktu sangat lama (12-24 jam). Proses lambat ini menghasilkan kopi dengan keasaman rendah dan rasa yang sangat smooth.</p>
+        <ul><li>Hasil: Rasa smooth, manis alami, keasaman rendah</li><li>Waktu: 12-24 jam</li><li>Tingkat kesulitan: ⭐⭐</li><li>Konsentrasi kafein tinggi — perlu diencerkan sebelum diminum</li></ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Artikel 4: Bisnis Coffee -->
+<div class="article-detail" id="detail-bisnis-coffee">
+  <div class="detail-header">
+    <div class="container">
+      <button class="btn-outline-custom back-btn mb-4" onclick="hideArticle()"><i class="bi bi-arrow-left me-2"></i>Kembali ke Artikel</button>
+      <span class="article-tag" style="position:static;display:inline-block;margin-bottom:14px">Bisnis & Marketing</span>
+      <h1 style="font-family:var(--font-display);font-size:clamp(1.8rem,4vw,2.8rem);color:var(--coffee-dark);max-width:700px;line-height:1.2;margin-bottom:16px">Strategi Bisnis Coffee Shop Modern di Era Digital</h1>
+      <div style="display:flex;gap:20px;flex-wrap:wrap;color:var(--text-light);font-size:.85rem">
+        <span><i class="bi bi-person-fill me-1"></i>Tim Sanareé Coffee</span><span><i class="bi bi-calendar3 me-1"></i>2 April 2025</span><span><i class="bi bi-clock me-1"></i>12 menit baca</span>
+      </div>
+    </div>
+  </div>
+  <div class="detail-body">
+    <div class="container">
+      <div class="col-lg-8">
+        <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=800&q=80" alt="Bisnis Coffee Shop" style="width:100%;height:380px;object-fit:cover;border-radius:var(--radius-lg);margin-bottom:36px"/>
+        <p>Industri coffee shop di Indonesia terus berkembang pesat. Untuk bertahan dan berkembang, coffee shop modern harus menggabungkan kualitas produk dengan strategi bisnis yang cerdas dan adaptasi digital yang kuat.</p>
+        <h3>🎯 1. Branding yang Kuat dan Konsisten</h3>
+        <p>Brand bukan sekadar logo. Brand adalah keseluruhan pengalaman dan perasaan yang Anda ciptakan. Sanareé Coffee, misalnya, membangun brand di atas pilar: premium, natural, aesthetic, dan edukatif.</p>
+        <ul><li>Tentukan brand personality yang jelas dan distinctive</li><li>Konsistensi visual di semua touchpoint (packaging, interior, digital)</li><li>Ceritakan brand story yang autentik dan emosional</li><li>Differensiasi yang jelas dari kompetitor</li></ul>
+        <h3>📱 2. Digital Marketing yang Efektif</h3>
+        <p>Di era digital, kehadiran online bukan pilihan — ini adalah keharusan. Coffee shop yang sukses memanfaatkan berbagai platform digital untuk menjangkau dan mempertahankan pelanggan.</p>
+        <div class="highlight-box"><strong style="color:var(--coffee-mid)">Data Penting:</strong> 81% konsumen mencari informasi tentang bisnis lokal melalui internet sebelum mengunjunginya. Pastikan bisnis Anda mudah ditemukan secara online.</div>
+        <h3>📸 3. Strategi Media Sosial</h3>
+        <ul><li><strong>Instagram:</strong> Fokus pada foto produk berkualitas tinggi, lifestyle, dan behind-the-scenes</li><li><strong>TikTok:</strong> Konten video yang entertaining dan edukatif tentang kopi</li><li><strong>Google Business:</strong> Optimalkan profil untuk pencarian lokal</li><li>Posting konsisten minimal 4-5x seminggu dengan jadwal tetap</li></ul>
+        <h3>🌟 4. Customer Experience yang Memorable</h3>
+        <p>Pelanggan tidak hanya membeli kopi — mereka membeli pengalaman. Ciptakan momen-momen yang membuat mereka ingin kembali dan berbagi.</p>
+        <ul><li>Pelatihan barista tidak hanya teknis tetapi juga customer service</li><li>Personalisasi layanan — ingat nama dan pesanan reguler</li><li>Program loyalitas yang memberikan nilai nyata</li><li>Feedback loop yang aktif untuk perbaikan berkelanjutan</li></ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="container"><div class="row g-5">
+    <div class="col-lg-4"><div class="footer-brand"><img src="assets/logo.jpeg" onerror="this.src='https://placehold.co/56x56/F5F0E8/3D2B1F?text=SC'" /><div class="footer-brand-name">Sanareé Coffee</div><div class="footer-tagline">Premium Coffee Experience</div></div><p class="footer-desc">Setiap cangkir adalah sebuah cerita.</p><div class="footer-socials"><a href="#"><i class="bi bi-whatsapp"></i></a><a href="#"><i class="bi bi-instagram"></i></a><a href="#"><i class="bi bi-tiktok"></i></a><a href="#"><i class="bi bi-facebook"></i></a></div></div>
+    <div class="col-sm-6 col-lg-2"><div class="footer-title">Navigasi</div><ul class="footer-links"><li><a href="index.html"><i class="bi bi-chevron-right"></i>Home</a></li><li><a href="products.html"><i class="bi bi-chevron-right"></i>Menu</a></li><li><a href="education.html"><i class="bi bi-chevron-right"></i>Edukasi</a></li><li><a href="gallery.html"><i class="bi bi-chevron-right"></i>Galeri</a></li><li><a href="about.html"><i class="bi bi-chevron-right"></i>Tentang</a></li><li><a href="contact.html"><i class="bi bi-chevron-right"></i>Kontak</a></li></ul></div>
+    <div class="col-lg-3 offset-lg-1"><div class="footer-title">Kontak</div><div class="footer-contact-item"><i class="bi bi-telephone-fill"></i><span>+62 812-3456-7890</span></div><div class="footer-contact-item"><i class="bi bi-envelope-fill"></i><span>hello@sanaree.coffee</span></div></div>
+  </div></div>
+  <hr class="footer-divider" /><div class="container"><div class="footer-bottom"><span>&copy; 2025 Sanareé Coffee.</span></div></div>
+</footer>
+
+<button id="back-to-top"><i class="bi bi-chevron-up"></i></button>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
+<script>
+  function showArticle(id) {
+    document.getElementById('article-grid').classList.add('hidden');
+    document.querySelectorAll('.article-detail').forEach(d => d.classList.remove('active'));
+    document.getElementById('detail-' + id).classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  function hideArticle() {
+    document.getElementById('article-grid').classList.remove('hidden');
+    document.querySelectorAll('.article-detail').forEach(d => d.classList.remove('active'));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  // Read progress bar
+  window.addEventListener('scroll', () => {
+    const el = document.getElementById('read-progress');
+    const active = document.querySelector('.article-detail.active');
+    if (el && active) {
+      const scrolled = window.scrollY;
+      const total = document.body.scrollHeight - window.innerHeight;
+      el.style.width = Math.min(100, (scrolled / total) * 100) + '%';
+    } else if (el) { el.style.width = '0'; }
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kontak — Sanareé Coffee</title>
+  <link rel="icon" href="assets/logo.jpeg" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* ── Form floating label ───────────────────────── */
+    .form-group { margin-bottom: 20px; }
+
+    /* ── Operating Hours table ─────────────────────── */
+    .hours-table { width: 100%; }
+    .hours-row {
+      display: flex; justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--beige);
+      font-size: .87rem;
+    }
+    .hours-row:last-child { border-bottom: none; }
+    .hours-day { color: var(--text-mid); font-weight: 500; }
+    .hours-time { color: var(--coffee-mid); font-weight: 600; }
+    .hours-closed { color: #E74C3C; }
+
+    /* ── Social panel ──────────────────────────────── */
+    .social-panel {
+      background: var(--white);
+      border: 1px solid rgba(196,163,90,.12);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+    }
+    .social-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .social-tile {
+      display: flex; align-items: center; gap: 10px;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid transparent;
+      transition: var(--transition);
+      cursor: pointer;
+      text-decoration: none;
+      color: inherit;
+    }
+    .social-tile:hover { transform: translateY(-3px); box-shadow: var(--shadow-sm); }
+    .social-tile-icon { width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0; }
+    .social-tile-name { font-size: .82rem; font-weight: 700; color: var(--coffee-dark); }
+    .social-tile-handle { font-size: .73rem; color: var(--text-light); }
+
+    .tile-wa    { background:rgba(37,211,102,.06);  border-color:rgba(37,211,102,.2); }
+    .tile-wa:hover    { background:rgba(37,211,102,.12); border-color:rgba(37,211,102,.4); }
+    .tile-wa .social-tile-icon { background:rgba(37,211,102,.15); color:#128C7E; }
+
+    .tile-ig    { background:rgba(228,64,95,.05);  border-color:rgba(228,64,95,.18); }
+    .tile-ig:hover    { background:rgba(228,64,95,.1); border-color:rgba(228,64,95,.35); }
+    .tile-ig .social-tile-icon { background:rgba(228,64,95,.12); color:#E4405F; }
+
+    .tile-tt    { background:rgba(0,0,0,.04);   border-color:rgba(0,0,0,.1); }
+    .tile-tt:hover    { background:rgba(0,0,0,.08); border-color:rgba(0,0,0,.2); }
+    .tile-tt .social-tile-icon { background:rgba(0,0,0,.08); color:#333; }
+
+    .tile-fb    { background:rgba(24,119,242,.05);  border-color:rgba(24,119,242,.18); }
+    .tile-fb:hover    { background:rgba(24,119,242,.1); border-color:rgba(24,119,242,.35); }
+    .tile-fb .social-tile-icon { background:rgba(24,119,242,.12); color:#1877F2; }
+
+    /* ── Map wrapper ───────────────────────────────── */
+    .map-wrapper {
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid rgba(196,163,90,.12);
+    }
+    .map-wrapper iframe { width:100%; height:400px; border:none; display:block; }
+
+    /* ── Quick contact buttons ─────────────────────── */
+    .quick-contact-btn {
+      display: flex; align-items: center; gap: 14px;
+      background: var(--white);
+      border: 1.5px solid rgba(196,163,90,.15);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      text-decoration: none; color: inherit;
+      transition: var(--transition);
+      margin-bottom: 12px;
+    }
+    .quick-contact-btn:hover {
+      border-color: rgba(196,163,90,.4);
+      transform: translateX(6px);
+      box-shadow: var(--shadow-sm);
+      color: inherit;
+    }
+    .qcb-icon {
+      width: 48px; height: 48px;
+      border-radius: var(--radius-sm);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.25rem; flex-shrink: 0;
+    }
+    .qcb-label { font-size: .72rem; color: var(--text-light); text-transform: uppercase; letter-spacing: .06em; }
+    .qcb-value { font-weight: 700; color: var(--coffee-dark); font-size: .92rem; }
+  </style>
+</head>
+<body>
+
+<!-- Loading -->
+<div id="loading-screen">
+  <img src="assets/logo.jpeg" alt="SC" class="loading-logo" onerror="this.src='https://placehold.co/100x100/3D2B1F/F5F0E8?text=SC'"/>
+  <div class="loading-bar"><div class="loading-bar-fill"></div></div>
+</div>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg sticky-top">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">
+      <img src="assets/logo.jpeg" alt="Logo" onerror="this.src='https://placehold.co/48x48/3D2B1F/F5F0E8?text=SC'" />
+      <div><span class="brand-name">Sanareé Coffee</span><span class="brand-tagline">Premium Coffee Experience</span></div>
+    </a>
+    <div class="d-flex align-items-center gap-2 d-lg-none">
+      <button id="dark-toggle"></button>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+        <i class="bi bi-list" style="font-size:1.5rem;color:var(--coffee-dark)"></i>
+      </button>
+    </div>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-1">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="products.html">Menu</a></li>
+        <li class="nav-item"><a class="nav-link" href="education.html">Edukasi</a></li>
+        <li class="nav-item"><a class="nav-link" href="gallery.html">Galeri</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">Tentang</a></li>
+        <li class="nav-item"><a class="nav-link active" href="contact.html">Kontak</a></li>
+      </ul>
+      <div class="d-none d-lg-flex align-items-center gap-3 ms-3">
+        <button id="dark-toggle"></button>
+        <a href="https://wa.me/6281234567890" target="_blank" class="btn-primary-custom" style="text-decoration:none;font-size:.82rem;padding:.6rem 1.2rem">
+          <i class="bi bi-whatsapp"></i> WhatsApp Kami
+        </a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- Page Hero -->
+<section class="page-hero">
+  <div class="container text-center reveal">
+    <p class="section-subtitle">Kami Siap Membantu</p>
+    <h1 class="section-title mb-3">Hubungi <span class="coffee-text">Sanareé Coffee</span></h1>
+    <div class="divider-line mx-auto mb-3"></div>
+    <p style="color:var(--text-light);max-width:500px;margin:0 auto">Ada pertanyaan, masukan, atau ingin reservasi? Jangan ragu untuk menghubungi kami — tim kami siap melayani Anda!</p>
+  </div>
+</section>
+
+<!-- ══════════════════ QUICK CONTACT ICONS ══════════════════ -->
+<section style="padding:48px 0 0;background:var(--cream)">
+  <div class="container">
+    <div class="row g-3 justify-content-center">
+      <div class="col-6 col-md-3 reveal">
+        <a href="https://wa.me/6285772146162" target="_blank" class="d-flex flex-column align-items-center gap-2 p-3 text-center" style="background:var(--white);border:1px solid rgba(37,211,102,.2);border-radius:var(--radius-lg);text-decoration:none;transition:var(--transition)" onmouseover="this.style.transform='translateY(-5px)';this.style.boxShadow='var(--shadow-md)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
+          <div style="width:52px;height:52px;background:rgba(37,211,102,.12);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.4rem;color:#128C7E"><i class="bi bi-whatsapp"></i></div>
+          <div style="font-weight:700;font-size:.88rem;color:var(--coffee-dark)">WhatsApp</div>
+          <div style="font-size:.75rem;color:var(--text-light)">Chat sekarang</div>
+        </a>
+      </div>
+      <div class="col-6 col-md-3 reveal" style="transition-delay:.1s">
+        <a href="sakhilakila0203@gmail.com" class="d-flex flex-column align-items-center gap-2 p-3 text-center" style="background:var(--white);border:1px solid rgba(107,66,38,.15);border-radius:var(--radius-lg);text-decoration:none;transition:var(--transition)" onmouseover="this.style.transform='translateY(-5px)';this.style.boxShadow='var(--shadow-md)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
+          <div style="width:52px;height:52px;background:rgba(107,66,38,.1);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.4rem;color:var(--coffee-mid)"><i class="bi bi-envelope-fill"></i></div>
+          <div style="font-weight:700;font-size:.88rem;color:var(--coffee-dark)">Email</div>
+          <div style="font-size:.75rem;color:var(--text-light)">hello@sanaree.coffee</div>
+        </a>
+      </div>
+      <div class="col-6 col-md-3 reveal" style="transition-delay:.2s">
+        <a href="https://www.instagram.com/kkyla_mr?igsh=ejdyMTZlaHVjNjln" target="_blank" class="d-flex flex-column align-items-center gap-2 p-3 text-center" style="background:var(--white);border:1px solid rgba(228,64,95,.18);border-radius:var(--radius-lg);text-decoration:none;transition:var(--transition)" onmouseover="this.style.transform='translateY(-5px)';this.style.boxShadow='var(--shadow-md)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
+          <div style="width:52px;height:52px;background:rgba(228,64,95,.1);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.4rem;color:#E4405F"><i class="bi bi-instagram"></i></div>
+          <div style="font-weight:700;font-size:.88rem;color:var(--coffee-dark)">Instagram</div>
+          <div style="font-size:.75rem;color:var(--text-light)">@sanaree.coffee</div>
+        </a>
+      </div>
+      <div class="col-6 col-md-3 reveal" style="transition-delay:.3s">
+        <a href="tel:+6281234567890" class="d-flex flex-column align-items-center gap-2 p-3 text-center" style="background:var(--white);border:1px solid rgba(196,163,90,.2);border-radius:var(--radius-lg);text-decoration:none;transition:var(--transition)" onmouseover="this.style.transform='translateY(-5px)';this.style.boxShadow='var(--shadow-md)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
+          <div style="width:52px;height:52px;background:rgba(196,163,90,.15);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.4rem;color:var(--gold)"><i class="bi bi-telephone-fill"></i></div>
+          <div style="font-weight:700;font-size:.88rem;color:var(--coffee-dark)">Telepon</div>
+          <div style="font-size:.75px;color:var(--text-light)">+62 812-3456-7890</div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ MAIN CONTACT SECTION ══════════════════ -->
+<section class="section-pad" style="background:var(--cream)">
+  <div class="container">
+    <div class="row g-5">
+
+      <!-- Left: Form -->
+      <div class="col-lg-7 reveal-left">
+        <div class="contact-form-wrap">
+          <p class="section-subtitle mb-2">Kirim Pesan</p>
+          <h2 style="font-family:var(--font-display);font-size:1.8rem;color:var(--coffee-dark);margin-bottom:8px">Kami Senang Mendengar <span class="coffee-text">dari Anda</span></h2>
+          <div class="divider-line mb-4"></div>
+          <p style="font-size:.9rem;color:var(--text-light);margin-bottom:32px">Isi formulir di bawah ini dan tim kami akan menghubungi Anda dalam waktu 1×24 jam.</p>
+
+          <form id="contact-form">
+            <div class="row g-3">
+              <div class="col-sm-6">
+                <div class="form-group">
+                  <label class="form-label"><i class="bi bi-person me-1"></i>Nama Lengkap *</label>
+                  <input type="text" class="form-control-custom" placeholder="Masukkan nama Anda" required />
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="form-group">
+                  <label class="form-label"><i class="bi bi-envelope me-1"></i>Email *</label>
+                  <input type="email" class="form-control-custom" placeholder="nama@email.com" required />
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="form-group">
+                  <label class="form-label"><i class="bi bi-telephone me-1"></i>No. WhatsApp</label>
+                  <input type="tel" class="form-control-custom" placeholder="+62 8xx-xxxx-xxxx" />
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="form-group">
+                  <label class="form-label"><i class="bi bi-tag me-1"></i>Subjek *</label>
+                  <select class="form-control-custom" required>
+                    <option value="" disabled selected>Pilih subjek</option>
+                    <option>Pertanyaan Menu</option>
+                    <option>Reservasi Tempat</option>
+                    <option>Kerjasama Bisnis</option>
+                    <option>Kritik & Saran</option>
+                    <option>Informasi Lainnya</option>
+                  </select>
+                </div>
+              </div>
+              <div class="col-12">
+                <div class="form-group">
+                  <label class="form-label"><i class="bi bi-chat-text me-1"></i>Pesan *</label>
+                  <textarea class="form-control-custom" rows="5" placeholder="Tuliskan pesan Anda di sini…" required style="resize:vertical"></textarea>
+                </div>
+              </div>
+              <div class="col-12">
+                <div style="display:flex;align-items:center;gap:10px;margin-bottom:20px">
+                  <input type="checkbox" id="newsletter-check" style="width:16px;height:16px;accent-color:var(--coffee-mid)" />
+                  <label for="newsletter-check" style="font-size:.85rem;color:var(--text-mid);cursor:pointer">Saya ingin menerima newsletter dan promo eksklusif dari Sanareé Coffee</label>
+                </div>
+              </div>
+              <div class="col-12">
+                <button type="submit" class="btn-primary-custom" style="width:100%;justify-content:center;padding:.9rem">
+                  <i class="bi bi-send-fill"></i> Kirim Pesan Sekarang
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Right: Info -->
+      <div class="col-lg-5 reveal-right">
+
+        <!-- Contact Info Cards -->
+        <p class="section-subtitle mb-3">Informasi Kontak</p>
+
+        <a href="https://maps.google.com" target="_blank" class="quick-contact-btn">
+          <div class="qcb-icon" style="background:rgba(107,66,38,.1);color:var(--coffee-mid)"><i class="bi bi-geo-alt-fill"></i></div>
+          <div><div class="qcb-label">Alamat</div><div class="qcb-value">Jl. Kopi Nusantara No. 88</div><div style="font-size:.78rem;color:var(--text-light)">Karawang, Jawa Barat 41315</div></div>
+          <i class="bi bi-box-arrow-up-right ms-auto" style="color:var(--text-light);font-size:.85rem"></i>
+        </a>
+
+        <a href="https://wa.me/6285772146162" target="_blank" class="quick-contact-btn">
+          <div class="qcb-icon" style="background:rgba(37,211,102,.1);color:#128C7E"><i class="bi bi-whatsapp"></i></div>
+          <div><div class="qcb-label">WhatsApp</div><div class="qcb-value">+62 812-3456-7890</div><div style="font-size:.78rem;color:var(--text-light)">Respon dalam 1 jam</div></div>
+          <i class="bi bi-box-arrow-up-right ms-auto" style="color:var(--text-light);font-size:.85rem"></i>
+        </a>
+
+        <a href="sakhilakila0203@gmail.com" class="quick-contact-btn">
+          <div class="qcb-icon" style="background:rgba(107,66,38,.1);color:var(--coffee-mid)"><i class="bi bi-envelope-fill"></i></div>
+          <div><div class="qcb-label">Email</div><div class="qcb-value">hello@sanaree.coffee</div><div style="font-size:.78rem;color:var(--text-light)">Respon dalam 24 jam</div></div>
+          <i class="bi bi-box-arrow-up-right ms-auto" style="color:var(--text-light);font-size:.85rem"></i>
+        </a>
+
+        <!-- Operating Hours -->
+        <div style="background:var(--white);border:1px solid rgba(196,163,90,.12);border-radius:var(--radius-lg);padding:24px;margin-bottom:20px">
+          <div style="font-family:var(--font-display);font-size:1rem;font-weight:700;color:var(--coffee-dark);margin-bottom:16px;display:flex;align-items:center;gap:8px">
+            <i class="bi bi-clock-fill" style="color:var(--gold)"></i> Jam Operasional
+          </div>
+          <div class="hours-table">
+            <div class="hours-row"><span class="hours-day">Senin – Jumat</span><span class="hours-time">07.00 – 22.00</span></div>
+            <div class="hours-row"><span class="hours-day">Sabtu</span><span class="hours-time">08.00 – 23.00</span></div>
+            <div class="hours-row"><span class="hours-day">Minggu</span><span class="hours-time">08.00 – 22.00</span></div>
+            <div class="hours-row"><span class="hours-day">Hari Libur Nasional</span><span class="hours-time">09.00 – 21.00</span></div>
+          </div>
+          <div style="margin-top:14px;padding:10px 14px;background:rgba(138,158,126,.1);border-radius:var(--radius-sm);font-size:.82rem;color:var(--sage-dark)">
+            <i class="bi bi-info-circle me-1"></i>
+            Untuk reservasi khusus di luar jam operasional, silakan hubungi kami terlebih dahulu.
+          </div>
+        </div>
+
+        <!-- Social Media Grid -->
+        <div class="social-panel">
+          <div style="font-family:var(--font-display);font-size:1rem;font-weight:700;color:var(--coffee-dark);margin-bottom:16px;display:flex;align-items:center;gap:8px">
+            <i class="bi bi-share-fill" style="color:var(--gold)"></i> Ikuti Kami
+          </div>
+          <div class="social-grid">
+            <a href="https://wa.me/6285772146162" target="_blank" class="social-tile tile-wa">
+              <div class="social-tile-icon"><i class="bi bi-whatsapp"></i></div>
+              <div><div class="social-tile-name">WhatsApp</div><div class="social-tile-handle">+62 812-3456-7890</div></div>
+            </a>
+            <a href="https://www.instagram.com/kkyla_mr?igsh=ejdyMTZlaHVjNjln" target="_blank" class="social-tile tile-ig">
+              <div class="social-tile-icon"><i class="bi bi-instagram"></i></div>
+              <div><div class="social-tile-name">Instagram</div><div class="social-tile-handle">@sanaree.coffee</div></div>
+            </a>
+            <a href="https://tiktok.com" target="_blank" class="social-tile tile-tt">
+              <div class="social-tile-icon"><i class="bi bi-tiktok"></i></div>
+              <div><div class="social-tile-name">TikTok</div><div class="social-tile-handle">@sanaree.coffee</div></div>
+            </a>
+            <a href="https://facebook.com" target="_blank" class="social-tile tile-fb">
+              <div class="social-tile-icon"><i class="bi bi-facebook"></i></div>
+              <div><div class="social-tile-name">Facebook</div><div class="social-tile-handle">Sanareé Coffee</div></div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ MAPS ══════════════════ -->
+<section style="padding:0 0 80px;background:var(--cream)">
+  <div class="container reveal">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px">
+      <div style="width:40px;height:40px;background:rgba(107,66,38,.1);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--coffee-mid);font-size:1.1rem"><i class="bi bi-geo-alt-fill"></i></div>
+      <div>
+        <div style="font-family:var(--font-display);font-weight:700;color:var(--coffee-dark);font-size:1.1rem">Lokasi Kami</div>
+        <div style="font-size:.83rem;color:var(--text-light)">Jl. Kopi Nusantara No. 88, Karawang, Jawa Barat 41315</div>
+      </div>
+      <a href="https://maps.google.com/?q=Karawang,West+Java" target="_blank" class="btn-outline-custom ms-auto" style="font-size:.82rem;padding:.5rem 1.1rem;text-decoration:none;white-space:nowrap">
+        <i class="bi bi-map"></i> Buka Maps
+      </a>
+    </div>
+    <div class="map-wrapper">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d63448.31521060619!2d107.31152385820312!3d-6.321700000000004!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e698c5b2b1cc065%3A0x54c0bed53b1c04f6!2sKarawang%2C%20West%20Java!5e0!3m2!1sen!2sid!4v1699999999999!5m2!1sen!2sid"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        title="Lokasi Sanareé Coffee, Karawang">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ FAQ ══════════════════ -->
+<section class="section-pad" style="background:var(--beige)">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-subtitle">FAQ</p>
+      <h2 class="section-title">Pertanyaan <span class="coffee-text">Umum</span></h2>
+      <div class="divider"></div>
+    </div>
+    <div class="row g-4">
+      <div class="col-lg-6 reveal">
+        <div class="faq-item">
+          <button class="faq-btn">Bagaimana cara memesan di Sanareé Coffee? <i class="bi bi-chevron-down"></i></button>
+          <div class="faq-body">Anda bisa datang langsung, memesan via aplikasi GoFood / GrabFood / ShopeeFood, atau menghubungi kami via WhatsApp untuk pemesanan langsung dan reservasi.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-btn collapsed">Apakah bisa pesan custom menu? <i class="bi bi-chevron-down"></i></button>
+          <div class="faq-body">Tentu! Kami menerima kustomisasi minuman seperti tingkat kemanisan, pilihan susu (oat, almond, full cream), serta tambahan toping. Sampaikan preferensi Anda saat memesan.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-btn collapsed">Bagaimana cara reservasi tempat untuk acara? <i class="bi bi-chevron-down"></i></button>
+          <div class="faq-body">Untuk reservasi, silakan hubungi kami minimal 3 hari sebelum acara via WhatsApp atau email. Kami menyediakan area privat untuk capacity hingga 30 orang dengan minimum order.</div>
+        </div>
+      </div>
+      <div class="col-lg-6 reveal" style="transition-delay:.1s">
+        <div class="faq-item">
+          <button class="faq-btn collapsed">Apakah ada free WiFi? <i class="bi bi-chevron-down"></i></button>
+          <div class="faq-body">Ya! Seluruh area Sanareé Coffee dilengkapi dengan free WiFi berkecepatan tinggi. Password WiFi dapat diminta kepada barista kami.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-btn collapsed">Metode pembayaran apa saja yang diterima? <i class="bi bi-chevron-down"></i></button>
+          <div class="faq-body">Kami menerima pembayaran tunai, kartu debit/kredit, QRIS, GoPay, OVO, Dana, ShopeePay, dan LinkAja. Untuk kemudahan, kami sarankan menggunakan QRIS.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-btn collapsed">Apakah ada parkir tersedia? <i class="bi bi-chevron-down"></i></button>
+          <div class="faq-body">Ya, tersedia area parkir untuk kendaraan roda dua dan roda empat. Parkir gratis untuk pelanggan dengan pembelian minimum Rp 30.000.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ NEWSLETTER ══════════════════ -->
+<section class="newsletter-section section-pad-sm">
+  <div class="container text-center reveal">
+    <p class="section-subtitle" style="color:rgba(196,163,90,.8)">Newsletter</p>
+    <h2 class="section-title mb-3" style="color:var(--cream)">Jangan Ketinggalan <span class="gold-text">Promo Terbaru</span></h2>
+    <p style="color:rgba(245,240,232,.7);max-width:480px;margin:0 auto 32px;font-size:.95rem">Daftarkan email Anda dan dapatkan notifikasi promo, menu baru, dan event spesial langsung di inbox Anda.</p>
+    <form class="newsletter-form mx-auto" id="newsletter-form">
+      <input type="email" class="newsletter-input" placeholder="Masukkan email Anda…" required />
+      <button type="submit" class="newsletter-btn"><i class="bi bi-send-fill me-1"></i>Subscribe</button>
+    </form>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-4">
+        <div class="footer-brand">
+          <img src="assets/logo.jpeg" alt="Sanareé Coffee" onerror="this.src='https://placehold.co/56x56/F5F0E8/3D2B1F?text=SC'" />
+          <div class="footer-brand-name">Sanareé Coffee</div>
+          <div class="footer-tagline">Premium Coffee Experience</div>
+        </div>
+        <p class="footer-desc">Menghadirkan kopi premium berkualitas tinggi dengan suasana yang hangat dan aesthetic. Setiap cangkir adalah sebuah cerita.</p>
+        <div class="footer-socials">
+          <a href="https://wa.me/6281234567890" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+          <a href="https://instagram.com" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+          <a href="https://tiktok.com" aria-label="TikTok"><i class="bi bi-tiktok"></i></a>
+          <a href="https://facebook.com" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+          <a href="https://youtube.com" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-2">
+        <div class="footer-title">Navigasi</div>
+        <ul class="footer-links">
+          <li><a href="index.html"><i class="bi bi-chevron-right"></i>Home</a></li>
+          <li><a href="products.html"><i class="bi bi-chevron-right"></i>Menu</a></li>
+          <li><a href="education.html"><i class="bi bi-chevron-right"></i>Edukasi</a></li>
+          <li><a href="gallery.html"><i class="bi bi-chevron-right"></i>Galeri</a></li>
+          <li><a href="about.html"><i class="bi bi-chevron-right"></i>Tentang</a></li>
+          <li><a href="contact.html"><i class="bi bi-chevron-right"></i>Kontak</a></li>
+        </ul>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="footer-title">Layanan</div>
+        <ul class="footer-links">
+          <li><a href="products.html"><i class="bi bi-cup-hot"></i>Dine In</a></li>
+          <li><a href="#"><i class="bi bi-bag"></i>Take Away</a></li>
+          <li><a href="#"><i class="bi bi-truck"></i>Delivery</a></li>
+          <li><a href="contact.html"><i class="bi bi-calendar2-event"></i>Reservasi</a></li>
+          <li><a href="education.html"><i class="bi bi-mortarboard"></i>Coffee Workshop</a></li>
+          <li><a href="contact.html"><i class="bi bi-people"></i>Event & Gathering</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-3">
+        <div class="footer-title">Kontak</div>
+        <div class="footer-contact-item"><i class="bi bi-geo-alt-fill"></i><span>Jl. Kopi Nusantara No. 88, Karawang, Jawa Barat 41315</span></div>
+        <div class="footer-contact-item"><i class="bi bi-telephone-fill"></i><a href="tel:+6281234567890" style="color:inherit">+62 812-3456-7890</a></div>
+        <div class="footer-contact-item"><i class="bi bi-envelope-fill"></i><a href="mailto:hello@sanaree.coffee" style="color:inherit">hello@sanaree.coffee</a></div>
+        <div class="footer-contact-item"><i class="bi bi-clock-fill"></i><span>Sen–Jum 07.00–22.00 | Sab–Min 08.00–23.00</span></div>
+      </div>
+    </div>
+  </div>
+  <hr class="footer-divider" />
+  <div class="container">
+    <div class="footer-bottom">
+      <span>&copy; 2025 Sanareé Coffee. All rights reserved.</span>
+      <span>Made with <i class="bi bi-heart-fill" style="color:#E74C3C;font-size:.8rem"></i> for coffee lovers</span>
+    </div>
+  </div>
+</footer>
+
+<button id="back-to-top"><i class="bi bi-chevron-up"></i></button>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

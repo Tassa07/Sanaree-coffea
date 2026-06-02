@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sanareé Coffee — Every Cup Tells a Story</title>
+  <meta name="description" content="Sanareé Coffee — Coffee shop modern premium dengan nuansa hangat, aesthetic, dan natural." />
+  <link rel="icon" href="assets/logo.jpeg" />
+  <!-- Bootstrap 5 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" />
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- Loading Screen -->
+<div id="loading-screen">
+  <img src="assets/logo.jpeg" alt="Sanareé Coffee" class="loading-logo" onerror="this.src='https://placehold.co/100x100/3D2B1F/F5F0E8?text=SC'"/>
+  <div class="loading-bar"><div class="loading-bar-fill"></div></div>
+  <p style="color:rgba(245,240,232,.5);font-size:.8rem;margin-top:16px;font-family:'Poppins',sans-serif;letter-spacing:.12em;text-transform:uppercase;">Brewing your experience…</p>
+</div>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg sticky-top">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">
+      <img src="assets/logo.jpeg" alt="Sanareé Coffee Logo" onerror="this.src='https://placehold.co/48x48/3D2B1F/F5F0E8?text=SC'" />
+      <div>
+        <span class="brand-name">Sanareé Coffee</span>
+        <span class="brand-tagline">Premium Coffee Experience</span>
+      </div>
+    </a>
+    <div class="d-flex align-items-center gap-2 d-lg-none">
+      <button id="dark-toggle" aria-label="Toggle dark mode"></button>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+        <i class="bi bi-list" style="font-size:1.5rem;color:var(--coffee-dark)"></i>
+      </button>
+    </div>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-1">
+        <li class="nav-item"><a class="nav-link active" href="index.html"><i class="bi bi-house me-1"></i>Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="products.html"><i class="bi bi-cup-hot me-1"></i>Menu</a></li>
+        <li class="nav-item"><a class="nav-link" href="education.html"><i class="bi bi-book me-1"></i>Edukasi</a></li>
+        <li class="nav-item"><a class="nav-link" href="gallery.html"><i class="bi bi-images me-1"></i>Galeri</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html"><i class="bi bi-people me-1"></i>Tentang</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html"><i class="bi bi-envelope me-1"></i>Kontak</a></li>
+      </ul>
+      <div class="d-none d-lg-flex align-items-center gap-3 ms-3">
+        <button id="dark-toggle" aria-label="Toggle dark mode"></button>
+        <a href="products.html" class="btn-primary-custom" style="padding:.6rem 1.2rem;font-size:.82rem;text-decoration:none">
+          <i class="bi bi-bag"></i> Pesan Sekarang
+        </a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════ HERO ═══════════════════════════ -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-texture"></div>
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <div class="hero-content">
+          <div class="hero-badge reveal">
+            <i class="bi bi-stars"></i> Premium Coffee Experience
+          </div>
+          <h1 class="hero-title reveal">
+            Every Cup
+            <span class="italic-line">Tells a Story</span>
+          </h1>
+          <p class="hero-desc reveal">
+            Nikmati pengalaman kopi premium dengan cita rasa terbaik dan suasana yang hangat. Setiap tegukan menghadirkan cerita dari biji kopi pilihan terbaik nusantara.
+          </p>
+          <div class="hero-actions reveal">
+            <a href="products.html" class="btn-primary-custom">
+              <i class="bi bi-cup-hot-fill"></i> Lihat Menu
+            </a>
+            <a href="education.html" class="btn-outline-custom">
+              <i class="bi bi-book-open"></i> Pelajari Kopi
+            </a>
+          </div>
+          <div class="hero-stats reveal">
+            <div class="stat-item">
+              <div class="stat-number"><span data-count="5000" data-suffix="+">5000+</span></div>
+              <div class="stat-label">Pelanggan</div>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+              <div class="stat-number"><span data-count="50" data-suffix="+">50+</span></div>
+              <div class="stat-label">Varian Menu</div>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+              <div class="stat-number">4.9</div>
+              <div class="stat-label">⭐ Rating</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="hero-visual reveal-right">
+          <div class="hero-img-frame">
+            <img src="https://images.unsplash.com/photo-1559925393-8be0ec4767c8?w=800&q=80" alt="Sanareé Coffee Shop" />
+            <div class="hero-img-overlay"></div>
+          </div>
+          <div class="hero-float-card card-1">
+            <div class="float-icon coffee-icon"><i class="bi bi-cup-hot-fill"></i></div>
+            <div>
+              <div class="float-label">Today's Special</div>
+              <div class="float-value">Caramel Macchiato</div>
+            </div>
+          </div>
+          <div class="hero-float-card card-2">
+            <div class="float-icon star-icon"><i class="bi bi-star-fill"></i></div>
+            <div>
+              <div class="float-label">Customer Rating</div>
+              <div class="float-value">4.9 / 5.0 ★</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ ABOUT SNIPPET ═══════════════════════════ -->
+<section class="section-pad bg-beige">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-5 reveal-left">
+        <div class="about-img-stack">
+          <img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=700&q=80" alt="Coffee Shop Interior" class="about-img-main" />
+          <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=350&q=80" alt="Coffee Detail" class="about-img-secondary" />
+          <div class="about-badge-card">
+            <span class="num">3+</span>
+            <span class="lbl">Tahun<br>Berpengalaman</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-7 reveal-right">
+        <p class="section-subtitle">Tentang Kami</p>
+        <h2 class="section-title mb-3">Tempat di Mana <span class="coffee-text">Kopi</span> Menjadi Seni</h2>
+        <div class="divider-line mb-4"></div>
+        <p style="color:var(--text-mid);line-height:1.85;margin-bottom:20px">
+          Sanareé Coffee lahir dari kecintaan mendalam terhadap kopi dan budaya café modern. Kami percaya setiap cangkir kopi adalah sebuah karya seni—dari pemilihan biji kopi terbaik, proses roasting yang sempurna, hingga teknik brewing yang presisi.
+        </p>
+        <p style="color:var(--text-mid);line-height:1.85;margin-bottom:32px">
+          Dengan suasana yang hangat dan aesthetic, kami menghadirkan ruang di mana Anda bisa menikmati kopi sambil belajar lebih banyak tentang dunia perkopian Indonesia dan dunia.
+        </p>
+        <div class="row g-3 mb-36">
+          <div class="col-sm-6">
+            <div class="feature-card">
+              <div class="feature-icon bg-coffee"><i class="bi bi-award-fill"></i></div>
+              <h5 style="font-family:var(--font-display);font-size:1rem;color:var(--coffee-dark);margin-bottom:6px">Kopi Premium</h5>
+              <p style="font-size:.83rem;color:var(--text-light);margin:0">Biji kopi pilihan dari petani lokal terbaik Indonesia.</p>
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div class="feature-card">
+              <div class="feature-icon bg-sage"><i class="bi bi-leaf-fill"></i></div>
+              <h5 style="font-family:var(--font-display);font-size:1rem;color:var(--coffee-dark);margin-bottom:6px">Natural & Organic</h5>
+              <p style="font-size:.83rem;color:var(--text-light);margin:0">Bahan-bahan alami tanpa pengawet untuk kesehatan Anda.</p>
+            </div>
+          </div>
+        </div>
+        <a href="about.html" class="btn-primary-custom mt-3" style="text-decoration:none">
+          <i class="bi bi-arrow-right"></i> Selengkapnya
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ WHY US ═══════════════════════════ -->
+<section class="section-pad bg-cream">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-subtitle">Keunggulan Kami</p>
+      <h2 class="section-title">Mengapa Memilih <span class="coffee-text">Sanareé?</span></h2>
+      <div class="divider"></div>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-3 reveal">
+        <div class="feature-card text-center">
+          <div class="feature-icon bg-coffee mx-auto"><i class="bi bi-cup-hot-fill"></i></div>
+          <h5 style="font-family:var(--font-display);color:var(--coffee-dark);font-size:1.05rem;margin-bottom:10px">Kopi Specialty</h5>
+          <p style="font-size:.85rem;color:var(--text-light);line-height:1.7;margin:0">Menggunakan biji kopi specialty grade dengan profil rasa yang kompleks dan unik.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3 reveal" style="transition-delay:.1s">
+        <div class="feature-card text-center">
+          <div class="feature-icon bg-sage mx-auto"><i class="bi bi-person-check-fill"></i></div>
+          <h5 style="font-family:var(--font-display);color:var(--coffee-dark);font-size:1.05rem;margin-bottom:10px">Barista Berpengalaman</h5>
+          <p style="font-size:.85rem;color:var(--text-light);line-height:1.7;margin:0">Tim barista terlatih yang siap memberikan pengalaman kopi terbaik untuk Anda.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3 reveal" style="transition-delay:.2s">
+        <div class="feature-card text-center">
+          <div class="feature-icon bg-gold mx-auto"><i class="bi bi-house-heart-fill"></i></div>
+          <h5 style="font-family:var(--font-display);color:var(--coffee-dark);font-size:1.05rem;margin-bottom:10px">Suasana Nyaman</h5>
+          <p style="font-size:.85rem;color:var(--text-light);line-height:1.7;margin:0">Desain interior aesthetic dan cozy yang membuat Anda betah berlama-lama.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3 reveal" style="transition-delay:.3s">
+        <div class="feature-card text-center">
+          <div class="feature-icon bg-coffee mx-auto"><i class="bi bi-mortarboard-fill"></i></div>
+          <h5 style="font-family:var(--font-display);color:var(--coffee-dark);font-size:1.05rem;margin-bottom:10px">Edukasi Kopi</h5>
+          <p style="font-size:.85rem;color:var(--text-light);line-height:1.7;margin:0">Program edukasi kopi untuk pelanggan yang ingin belajar lebih dalam tentang kopi.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ FEATURED MENU ═══════════════════════════ -->
+<section class="section-pad bg-beige">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-subtitle">Menu Unggulan</p>
+      <h2 class="section-title">Pilihan <span class="coffee-text">Terbaik</span> Kami</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="row g-4">
+      <!-- Card 1 -->
+      <div class="col-md-6 col-lg-4 reveal">
+        <div class="product-card">
+          <div class="product-img-wrap">
+            <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=600&q=80" alt="Caramel Macchiato" />
+            <span class="product-badge badge-popular">Popular</span>
+            <button class="product-wishlist"><i class="bi bi-heart"></i></button>
+          </div>
+          <div class="product-body">
+            <div class="product-category">Coffee</div>
+            <div class="product-name">Caramel Macchiato</div>
+            <div class="product-desc">Espresso dengan steamed milk, vanilla syrup, dan drizzle karamel yang lembut.</div>
+            <div class="product-footer">
+              <div class="product-price">Rp 38.000</div>
+              <div class="product-rating"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><span>4.9</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Card 2 -->
+      <div class="col-md-6 col-lg-4 reveal" style="transition-delay:.1s">
+        <div class="product-card">
+          <div class="product-img-wrap">
+            <img src="assets/matcha latte.jpg" alt="Matcha Latte" />
+            <span class="product-badge badge-new">New</span>
+            <button class="product-wishlist"><i class="bi bi-heart"></i></button>
+          </div>
+          <div class="product-body">
+            <div class="product-category">Non Coffee</div>
+            <div class="product-name">Matcha Latte</div>
+            <div class="product-desc">Premium ceremonial grade matcha dengan steamed oat milk yang creamy dan lembut.</div>
+            <div class="product-footer">
+              <div class="product-price">Rp 35.000</div>
+              <div class="product-rating"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i><span>4.7</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Card 3 -->
+      <div class="col-md-6 col-lg-4 reveal" style="transition-delay:.2s">
+        <div class="product-card">
+          <div class="product-img-wrap">
+            <img src="https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?w=600&q=80" alt="Croissant" />
+            <button class="product-wishlist"><i class="bi bi-heart"></i></button>
+          </div>
+          <div class="product-body">
+            <div class="product-category">Food</div>
+            <div class="product-name">Butter Croissant</div>
+            <div class="product-desc">Croissant berlapis mentega dengan tekstur renyah di luar dan lembut di dalam.</div>
+            <div class="product-footer">
+              <div class="product-price">Rp 25.000</div>
+              <div class="product-rating"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><span>4.8</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="text-center mt-5 reveal">
+      <a href="products.html" class="btn-primary-custom" style="text-decoration:none">
+        <i class="bi bi-grid-3x3-gap-fill"></i> Lihat Semua Menu
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ VIDEO ═══════════════════════════ -->
+<section class="section-pad bg-cream">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-5 reveal-left">
+        <p class="section-subtitle">Video Promosi</p>
+        <h2 class="section-title mb-3">Rasakan Suasana <span class="coffee-text">Sanareé</span></h2>
+        <div class="divider-line mb-4"></div>
+        <p style="color:var(--text-mid);line-height:1.8;margin-bottom:24px">
+          Lihat bagaimana kami menciptakan setiap cangkir kopi dengan penuh cinta dan dedikasi. Dari biji kopi terpilih hingga sajian yang sempurna di meja Anda.
+        </p>
+        <div class="why-item">
+          <div class="why-num">1</div>
+          <div>
+            <strong style="color:var(--coffee-dark)">Pilih Biji Kopi Terbaik</strong>
+            <p style="font-size:.85rem;color:var(--text-light);margin:0">Kami hanya menggunakan biji kopi specialty dari petani lokal terpercaya.</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <div class="why-num">2</div>
+          <div>
+            <strong style="color:var(--coffee-dark)">Roasting Presisi</strong>
+            <p style="font-size:.85rem;color:var(--text-light);margin:0">Proses roasting yang dikontrol ketat untuk menghasilkan profil rasa optimal.</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <div class="why-num">3</div>
+          <div>
+            <strong style="color:var(--coffee-dark)">Disajikan dengan Cinta</strong>
+            <p style="font-size:.85rem;color:var(--text-light);margin:0">Barista kami menyajikan setiap cangkir dengan seni dan keahlian.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-7 reveal-right">
+        <div class="video-wrap">
+          <iframe src="https://www.youtube.com/embed/3JmHJe1_hiQ?rel=0" title="Sanareé Coffee Promo" allowfullscreen loading="lazy"></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ TESTIMONIALS ═══════════════════════════ -->
+<section class="section-pad bg-beige">
+  <div class="container">
+    <div class="section-header">
+      <p class="section-subtitle">Testimoni</p>
+      <h2 class="section-title">Kata Mereka Tentang <span class="coffee-text">Sanareé</span></h2>
+      <div class="divider"></div>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-4 reveal">
+        <div class="testimonial-card">
+          <div class="testimonial-stars"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+          <p class="testimonial-text">"Sanareé Coffee adalah coffee shop favoritku! Kopi latte-nya sangat smooth dan suasananya bikin betah. Sering banget nongkrong di sini buat kerja."</p>
+          <div class="testimonial-author">
+            <img src="https://i.pravatar.cc/80?img=47" alt="Rina" class="author-avatar" />
+            <div>
+              <div class="author-name">Rina Maharani</div>
+              <div class="author-role">Content Creator</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 reveal" style="transition-delay:.1s">
+        <div class="testimonial-card">
+          <div class="testimonial-stars"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+          <p class="testimonial-text">"Matcha latte-nya juara! Tidak terlalu manis, not too bitter. Perfect balance. Tempatnya juga aesthetic banget buat foto-foto."</p>
+          <div class="testimonial-author">
+            <img src="https://i.pravatar.cc/80?img=32" alt="Dimas" class="author-avatar" />
+            <div>
+              <div class="author-name">Dimas Pratama</div>
+              <div class="author-role">Fotografer</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 reveal" style="transition-delay:.2s">
+        <div class="testimonial-card">
+          <div class="testimonial-stars"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i></div>
+          <p class="testimonial-text">"Croissant dan cappuccino-nya perfect combo! Staff-nya ramah dan membantu. Definitely akan balik lagi ke Sanareé Coffee!"</p>
+          <div class="testimonial-author">
+            <img src="https://i.pravatar.cc/80?img=15" alt="Sari" class="author-avatar" />
+            <div>
+              <div class="author-name">Sari Dewi</div>
+              <div class="author-role">Mahasiswi</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ FAQ ═══════════════════════════ -->
+<section class="section-pad bg-cream">
+  <div class="container">
+    <div class="row g-5 align-items-start">
+      <div class="col-lg-5 reveal-left">
+        <p class="section-subtitle">FAQ</p>
+        <h2 class="section-title mb-3">Pertanyaan yang <span class="coffee-text">Sering Ditanya</span></h2>
+        <div class="divider-line mb-4"></div>
+        <p style="color:var(--text-mid);line-height:1.8">Ada pertanyaan lain? Jangan ragu untuk menghubungi kami melalui halaman kontak atau WhatsApp kami.</p>
+        <a href="contact.html" class="btn-outline-custom mt-4" style="text-decoration:none">
+          <i class="bi bi-chat-dots"></i> Hubungi Kami
+        </a>
+      </div>
+      <div class="col-lg-7 reveal-right">
+        <div class="faq-item">
+          <button class="faq-btn">Apa jam operasional Sanareé Coffee? <i class="bi bi-chevron-down"></i></button>
+          <div class="faq-body">Sanareé Coffee buka setiap hari Senin–Jumat pukul 07.00–22.00 WIB, dan Sabtu–Minggu pukul 08.00–23.00 WIB. Kami juga tersedia untuk reservasi acara khusus.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-btn collapsed">Apakah tersedia layanan delivery? <i class="bi bi-chevron-down"></i></button>
+          <div class="faq-body">Ya! Kami melayani delivery melalui GoFood, GrabFood, dan ShopeeFood. Anda juga bisa order langsung via WhatsApp untuk area tertentu.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-btn collapsed">Apakah ada menu untuk non-kafein? <i class="bi bi-chevron-down"></i></button>
+          <div class="faq-body">Tentu! Kami memiliki berbagai pilihan non-coffee seperti Matcha Latte, Chocolate Latte, Taro Latte, Red Velvet, dan berbagai pilihan herbal tea yang lezat.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-btn collapsed">Apakah bisa booking tempat untuk acara? <i class="bi bi-chevron-down"></i></button>
+          <div class="faq-body">Kami menyediakan area privat yang bisa digunakan untuk gathering, meeting, birthday party, dan acara lainnya. Hubungi kami untuk informasi ketersediaan dan paket harga.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-btn collapsed">Apakah ada membership atau loyalty program? <i class="bi bi-chevron-down"></i></button>
+          <div class="faq-body">Ya! Kami memiliki Sanareé Loyalty Card. Setiap pembelian akan mendapatkan poin yang dapat ditukarkan dengan minuman gratis atau diskon spesial.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ NEWSLETTER ═══════════════════════════ -->
+<section class="newsletter-section section-pad-sm">
+  <div class="container text-center reveal">
+    <p class="section-subtitle" style="color:rgba(196,163,90,.8)">Newsletter</p>
+    <h2 class="section-title mb-3">Dapatkan <span class="gold-text">Promo Eksklusif</span></h2>
+    <p style="color:rgba(245,240,232,.7);max-width:480px;margin:0 auto 32px;font-size:.95rem">Subscribe newsletter kami dan dapatkan update menu terbaru, tips kopi, serta promo spesial langsung di inbox Anda.</p>
+    <form class="newsletter-form mx-auto" id="newsletter-form">
+      <input type="email" class="newsletter-input" placeholder="Masukkan email Anda…" required />
+      <button type="submit" class="newsletter-btn"><i class="bi bi-send-fill me-1"></i>Subscribe</button>
+    </form>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ FOOTER ═══════════════════════════ -->
+<footer>
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-4">
+        <div class="footer-brand">
+          <img src="assets/logo.jpeg" alt="Sanareé Coffee" onerror="this.src='https://placehold.co/56x56/F5F0E8/3D2B1F?text=SC'" />
+          <div class="footer-brand-name">Sanareé Coffee</div>
+          <div class="footer-tagline">Premium Coffee Experience</div>
+        </div>
+        <p class="footer-desc">Menghadirkan kopi premium berkualitas tinggi dengan suasana yang hangat dan aesthetic. Setiap cangkir adalah sebuah cerita.</p>
+        <div class="footer-socials">
+          <a href="#" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+          <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+          <a href="#" aria-label="TikTok"><i class="bi bi-tiktok"></i></a>
+          <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+          <a href="#" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-2">
+        <div class="footer-title">Navigasi</div>
+        <ul class="footer-links">
+          <li><a href="index.html"><i class="bi bi-chevron-right"></i>Home</a></li>
+          <li><a href="products.html"><i class="bi bi-chevron-right"></i>Menu</a></li>
+          <li><a href="education.html"><i class="bi bi-chevron-right"></i>Edukasi</a></li>
+          <li><a href="gallery.html"><i class="bi bi-chevron-right"></i>Galeri</a></li>
+          <li><a href="about.html"><i class="bi bi-chevron-right"></i>Tentang</a></li>
+          <li><a href="contact.html"><i class="bi bi-chevron-right"></i>Kontak</a></li>
+        </ul>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <div class="footer-title">Menu Populer</div>
+        <ul class="footer-links">
+          <li><a href="products.html"><i class="bi bi-cup-hot"></i>Caramel Macchiato</a></li>
+          <li><a href="products.html"><i class="bi bi-cup-hot"></i>Matcha Latte</a></li>
+          <li><a href="products.html"><i class="bi bi-cup-hot"></i>Cappuccino</a></li>
+          <li><a href="products.html"><i class="bi bi-cup-hot"></i>Cold Brew</a></li>
+          <li><a href="products.html"><i class="bi bi-egg-fried"></i>Butter Croissant</a></li>
+          <li><a href="products.html"><i class="bi bi-cake2"></i>Cheesecake</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-3">
+        <div class="footer-title">Kontak</div>
+        <div class="footer-contact-item"><i class="bi bi-geo-alt-fill"></i><span>Jl. Kopi Nusantara No. 88, Karawang, Jawa Barat 41315</span></div>
+        <div class="footer-contact-item"><i class="bi bi-telephone-fill"></i><a href="tel:+6281234567890" style="color:inherit">+62 812-3456-7890</a></div>
+        <div class="footer-contact-item"><i class="bi bi-envelope-fill"></i><a href="mailto:hello@sanaree.coffee" style="color:inherit">hello@sanaree.coffee</a></div>
+        <div class="footer-contact-item"><i class="bi bi-clock-fill"></i><span>Sen–Jum 07.00–22.00 | Sab–Min 08.00–23.00</span></div>
+      </div>
+    </div>
+  </div>
+  <hr class="footer-divider" />
+  <div class="container">
+    <div class="footer-bottom">
+      <span>&copy; 2025 Sanareé Coffee. All rights reserved.</span>
+      <span>Made with <i class="bi bi-heart-fill" style="color:#E74C3C;font-size:.8rem"></i> for coffee lovers</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Back To Top -->
+<button id="back-to-top" aria-label="Back to top"><i class="bi bi-chevron-up"></i></button>
+
+<!-- Lightbox -->
+<div class="lightbox-overlay" id="lightbox">
+  <button class="lightbox-close" id="lightbox-close"><i class="bi bi-x-lg"></i></button>
+  <img class="lightbox-img" id="lightbox-img" src="" alt="Preview" />
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

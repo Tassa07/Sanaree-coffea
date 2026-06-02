@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Menu — Sanareé Coffee</title>
+  <link rel="icon" href="assets/logo.jpeg" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div id="loading-screen">
+  <img src="assets/logo.jpeg" alt="SC" class="loading-logo" onerror="this.src='https://placehold.co/100x100/3D2B1F/F5F0E8?text=SC'"/>
+  <div class="loading-bar"><div class="loading-bar-fill"></div></div>
+</div>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg sticky-top">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">
+      <img src="assets/logo.jpeg" alt="Logo" onerror="this.src='https://placehold.co/48x48/3D2B1F/F5F0E8?text=SC'" />
+      <div><span class="brand-name">Sanareé Coffee</span><span class="brand-tagline">Premium Coffee Experience</span></div>
+    </a>
+    <div class="d-flex align-items-center gap-2 d-lg-none">
+      <button id="dark-toggle"></button>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+        <i class="bi bi-list" style="font-size:1.5rem;color:var(--coffee-dark)"></i>
+      </button>
+    </div>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-1">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link active" href="products.html">Menu</a></li>
+        <li class="nav-item"><a class="nav-link" href="education.html">Edukasi</a></li>
+        <li class="nav-item"><a class="nav-link" href="gallery.html">Galeri</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">Tentang</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Kontak</a></li>
+      </ul>
+      <div class="d-none d-lg-flex align-items-center gap-3 ms-3">
+        <button id="dark-toggle"></button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- Page Hero -->
+<section class="page-hero">
+  <div class="container text-center reveal">
+    <p class="section-subtitle">Pilihan Minuman & Makanan</p>
+    <h1 class="section-title mb-3">Menu <span class="coffee-text">Sanareé Coffee</span></h1>
+    <div class="divider-line mx-auto mb-3"></div>
+    <p style="color:var(--text-light);max-width:500px;margin:0 auto">Temukan cita rasa terbaik dari koleksi minuman dan makanan premium kami yang dibuat dengan bahan pilihan.</p>
+  </div>
+</section>
+
+<!-- Search + Filter -->
+<section style="padding:40px 0 0;background:var(--cream)">
+  <div class="container">
+    <div class="d-flex flex-wrap gap-3 align-items-center justify-content-between mb-4">
+      <div class="search-bar-wrap">
+        <i class="bi bi-search"></i>
+        <input type="text" id="menu-search" placeholder="Cari menu…" />
+      </div>
+      <div class="d-flex flex-wrap gap-2">
+        <button class="filter-tab active" data-filter="all">Semua</button>
+        <button class="filter-tab" data-filter="coffee"><i class="bi bi-cup-hot me-1"></i>Coffee</button>
+        <button class="filter-tab" data-filter="noncoffee"><i class="bi bi-cup me-1"></i>Non Coffee</button>
+        <button class="filter-tab" data-filter="food"><i class="bi bi-egg-fried me-1"></i>Food</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Products Grid -->
+<section style="padding:32px 0 96px;background:var(--cream)">
+  <div class="container">
+    <div class="row g-4">
+
+      <!-- COFFEE -->
+      <div class="col-md-6 col-lg-4 product-card-wrap reveal" data-category="coffee">
+        <div class="product-card">
+          <div class="product-img-wrap">
+            <img src="https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?w=600&q=80" alt="Espresso" />
+            <button class="product-wishlist"><i class="bi bi-heart"></i></button>
+          </div>
+          <div class="product-body">
+            <div class="product-category">Coffee</div>
+            <div class="product-name">Espresso</div>
+            <div class="product-desc">Shots espresso murni dengan body tebal, crema sempurna, dan rasa bold yang intens.</div>
+            <ul style="font-size:.8rem;color:var(--text-light);margin:0 0 10px;padding-left:16px">
+              <li>Single atau double shot</li><li>Biji kopi specialty grade</li>
+            </ul>
+            <div class="product-footer">
+              <div class="product-price">Rp 22.000</div>
+              <div class="product-rating"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i><span>4.7</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4 product-card-wrap reveal" data-category="coffee" style="transition-delay:.05s">
+        <div class="product-card">
+          <div class="product-img-wrap">
+            <img src="https://images.unsplash.com/photo-1521302080334-4bebac2763a6?w=600&q=80" alt="Americano" />
+            <button class="product-wishlist"><i class="bi bi-heart"></i></button>
+          </div>
+          <div class="product-body">
+            <div class="product-category">Coffee</div>
+            <div class="product-name">Americano</div>
+            <div class="product-desc">Espresso yang diencerkan dengan air panas, menghasilkan rasa kopi yang lebih ringan namun tetap rich.</div>
+            <ul style="font-size:.8rem;color:var(--text-light);margin:0 0 10px;padding-left:16px">
+              <li>Hot atau Iced</li><li>Pilihan gula aren</li>
+            </ul>
+            <div class="product-footer">
+              <div class="product-price">Rp 28.000</div>
+              <div class="product-rating"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><span>4.8</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4 product-card-wrap reveal" data-category="coffee" style="transition-delay:.1s">
+        <div class="product-card">
+          <div class="product-img-wrap">
+            <img src="https://images.unsplash.com/photo-1557006021-b85faa2bc5e2?w=600&q=80" alt="Cappuccino" />
+            <span class="product-badge badge-popular">Popular</span>
+            <button class="product-wishlist"><i class="bi bi-heart"></i></button>
+          </div>
+          <div class="product-body">
+            <div class="product-category">Coffee</div>
+            <div class="product-name">Cappuccino</div>
+            <div class="product-desc">Perpaduan sempurna espresso, steamed milk, dan foam susu yang lembut dan creamy.</div>
+            <ul style="font-size:.8rem;color:var(--text-light);margin:0 0 10px;padding-left:16px">
+              <li>Latte art tersedia</li><li>Pilihan susu oat</li>
+            </ul>
+            <div class="product-footer">
+              <div class="product-price">Rp 32.000</div>
+              <div class="product-rating"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><span>4.9</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4 product-card-wrap reveal" data-category="coffee" style="transition-delay:.15s">
+        <div class="product-card">
+          <div class="product-img-wrap">
+            <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=600&q=80" alt="Latte" />
+            <button class="product-wishlist"><i class="bi bi-heart"></i></button>
+          </div>
+          <div class="product-body">
+            <div class="product-category">Coffee</div>
+            <div class="product-name">Classic Latte</div>
+            <div class="product-desc">Espresso dengan proporsi steamed milk yang lebih banyak, menghasilkan rasa yang lembut dan creamy.</div>
+            <ul style="font-size:.8rem;color:var(--text-light);margin:0 0 10px;padding-left:16px">
+              <li>Latte art cantik</li><li>Hot/Iced tersedia</li>
+            </ul>
+            <div class="product-footer">
+              <div class="product-price">Rp 32.000</div>
+              <div class="product-rating"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><span>4.8</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4 product-card-wrap reveal" data-category="coffee" style="transition-delay:.2s">
+        <div class="product-card">
+          <div class="product-img-wrap">
+            <img src="https://images.unsplash.com/photo-1572286258217-215cf8e95f17?w=600&q=80" alt="Mocha" />
+            <button class="product-wishlist"><i class="bi bi-heart"></i></button>
+          </div>
+          <div class="product-body">
+            <div class="product-category">Coffee</div>
+            <div class="product-name">Mocha</div>
+            <div class="product-desc">Kombinasi espresso, cokelat premium, dan steamed milk yang menghasilkan rasa kaya dan indulgen.</div>
+            <ul style="font-size:.8rem;color:var(--text-light);margin:0 0 10px;padding-left:16px">
+              <li>Dark/white chocolate</li><li>Topped whipped cream</li>
+            </ul>
+            <div class="product-footer">
+              <div class="product-price">Rp 35.000</div>
+              <div class="product-rating"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i><span>4.7</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4 product-card-wrap reveal" data-category="coffee" style="transition-delay:.25s">
+        <div class="product-card">
+          <div class="product-img-wrap">
+            <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=600&q=80" alt="Caramel Macchiato" />
+            <span class="product-badge badge-popular">Best Seller</span>
+            <button class="product-wishlist"><i class="bi bi-heart"></i></button>
+          </div>
+          <div class="product-body">
+            <div class="product-category">Coffee</div>
+            <div class="product-name">Caramel Macchiato</div>
+            <div class="product-desc">Vanilla syrup, steamed milk, espresso shots, dan caramel drizzle yang lembut dan manis.</div>
+            <ul style="font-size:.8rem;color:var(--text-light);margin:0 0 10px;padding-left:16px">
+              <li>Hot atau Iced</li><li>Extra caramel tersedia</li>
+            </ul>
+            <div class="product-footer">
+              <div class="product-price">Rp 38.000</div>
+              <div class="product-rating"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><span>4.9</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- NON COFFEE -->
+      <div class="col-md-6 col-lg-4 product-card-wrap reveal" data-category="noncoffee" style="transition-delay:.05s">
+        <div class="product-card">
+          <div class="product-img-wrap">
+            <img src="https://images.unsplash.com/photo-1546039907-7fa05f864c02?w=600&q=80" alt="Matcha Latte" />
+            <span class="product-badge badge-new">New</span>
+            <button class="product-wishlist"><i class="bi bi-heart"></i></button>
+          </div>
+          <div class="product-body">
+            <div class="product-category">Non Coffee</div>
+            <div class="product-name">Matcha Latte</div>
+            <div class="product-desc">Ceremonial grade matcha Jepang dengan steamed oat milk yang lembut dan creamy.</div>
+            <ul style="font-size:.8rem;color:var(--text-light);margin:0 0 10px;padding-left:16px">
+              <li>Ceremonial grade matcha</li><li>Pilihan susu oat/almond</li>
+            </ul>
+            <div class="product-footer">
+              <div class="product-price">Rp 35.000</div>
+              <div class="product-rating"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i><span>4.7</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4 product-card-wrap reveal" data-category="noncoffee" style="transition-delay:.1s">
+        <div class="product-card">
+          <div class="product-img-wrap">
+            <img src="https://images.unsplash.com/photo-1607189424773-c1f7d5f3dacc?w=600&q=80" alt="Chocolate Latte" />
+            <button class="product-wishlist"><i class="bi bi-heart"></i></button>
+          </div>
+          <div class="product-body">
+            <div class="product-category">Non Coffee</div>
+            <div class="product-name">Chocolate Latte</div>
+            <div class="product-desc">Cokelat Belgian premium dengan steamed milk segar, menghasilkan minuman yang lembut dan indulgen.</div>
+            <ul style="font-size:.8rem;color:var(--text-light);margin:0 0 10px;padding-left:16px">
+              <li>Belgian chocolate premium</li><li>Hot/Iced tersedia</li>
+            </ul>
+            <div class="product-footer">
+              <div class="product-price">Rp 32.000</div>
+              <div class="product-rating"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><span>4.8</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4 product-card-wrap reveal" data-category="noncoffee" style="transition-delay:.15s">
+        <div class="product-card">
+          <div class="product-img-wrap">
+            <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600&q=80" alt="Red Velvet" />
+            <span class="product-badge badge-new">New</span>
+            <button class="product-wishlist"><i class="bi bi-heart"></i></button>
+          </div>
+          <div class="product-body">
+            <div class="product-category">Non Coffee</div>
+            <div class="product-name">Red Velvet Latte</div>
+            <div class="product-desc">Minuman berbasis red velvet dengan cream cheese foam di atasnya, manis dan visual yang cantik.</div>
+            <ul style="font-size:.8rem;color:var(--text-light);margin:0 0 10px;padding-left:16px">
+              <li>Cream cheese foam</li><li>Iced tersedia</li>
+            </ul>
+            <div class="product-footer">
+              <div class="product-price">Rp 36.000</div>
+              <div class="product-rating"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i><span>4.6</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4 product-card-wrap reveal" data-category="noncoffee" style="transition-delay:.2s">
+        <div class="product-card">
+          <div class="product-img-wrap">
+            <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80" alt="Taro Latte" />
+            <button class="product-wishlist"><i class="bi bi-heart"></i></button>
+          </div>
+          <div class="product-body">
+            <div class="product-category">Non Coffee</div>
+            <div class="product-name">Taro Latte</div>
+            <div class="product-desc">Taro purple yang creamy dengan susu segar, menghasilkan warna ungu cantik dan rasa yang unik dan lezat.</div>
+            <ul style="font-size:.8rem;color:var(--text-light);margin:0 0 10px;padding-left:16px">
+              <li>Warna ungu cantik</li><li>Rasa unik dan creamy</li>
+            </ul>
+            <div class="product-footer">
+              <div class="product-price">Rp 34.000</div>
+              <div class="product-rating"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><span>4.8</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FOOD -->
+      <div class="col-md-6 col-lg-4 product-card-wrap reveal" data-category="food" style="transition-delay:.05s">
+        <div class="product-card">
+          <div class="product-img-wrap">
+            <img src="https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?w=600&q=80" alt="Croissant" />
+            <span class="product-badge badge-popular">Popular</span>
+            <button class="product-wishlist"><i class="bi bi-heart"></i></button>
+          </div>
+          <div class="product-body">
+            <div class="product-category">Food</div>
+            <div class="product-name">Butter Croissant</div>
+            <div class="product-desc">Croissant berlapis mentega Prancis dengan tekstur flaky renyah di luar dan lembut di dalam.</div>
+            <ul style="font-size:.8rem;color:var(--text-light);margin:0 0 10px;padding-left:16px">
+              <li>Freshly baked daily</li><li>Pilihan plain/almond</li>
+            </ul>
+            <div class="product-footer">
+              <div class="product-price">Rp 25.000</div>
+              <div class="product-rating"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><span>4.8</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4 product-card-wrap reveal" data-category="food" style="transition-delay:.1s">
+        <div class="product-card">
+          <div class="product-img-wrap">
+            <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=600&q=80" alt="Cheesecake" />
+            <button class="product-wishlist"><i class="bi bi-heart"></i></button>
+          </div>
+          <div class="product-body">
+            <div class="product-category">Food</div>
+            <div class="product-name">New York Cheesecake</div>
+            <div class="product-desc">Cheesecake klasik New York dengan tekstur creamy dan dense, disajikan dengan berry compote segar.</div>
+            <ul style="font-size:.8rem;color:var(--text-light);margin:0 0 10px;padding-left:16px">
+              <li>Homemade recipe</li><li>Berry compote topping</li>
+            </ul>
+            <div class="product-footer">
+              <div class="product-price">Rp 38.000</div>
+              <div class="product-rating"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><span>4.9</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Footer (mini) -->
+<footer>
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-4">
+        <div class="footer-brand">
+          <img src="assets/logo.jpeg" alt="Sanareé Coffee" onerror="this.src='https://placehold.co/56x56/F5F0E8/3D2B1F?text=SC'" />
+          <div class="footer-brand-name">Sanareé Coffee</div>
+          <div class="footer-tagline">Premium Coffee Experience</div>
+        </div>
+        <p class="footer-desc">Setiap cangkir adalah sebuah cerita yang layak untuk dirayakan.</p>
+        <div class="footer-socials">
+          <a href="#"><i class="bi bi-whatsapp"></i></a><a href="#"><i class="bi bi-instagram"></i></a><a href="#"><i class="bi bi-tiktok"></i></a><a href="#"><i class="bi bi-facebook"></i></a>
+        </div>
+      </div>
+      <div class="col-sm-6 col-lg-2">
+        <div class="footer-title">Navigasi</div>
+        <ul class="footer-links">
+          <li><a href="index.html"><i class="bi bi-chevron-right"></i>Home</a></li>
+          <li><a href="products.html"><i class="bi bi-chevron-right"></i>Menu</a></li>
+          <li><a href="education.html"><i class="bi bi-chevron-right"></i>Edukasi</a></li>
+          <li><a href="gallery.html"><i class="bi bi-chevron-right"></i>Galeri</a></li>
+          <li><a href="about.html"><i class="bi bi-chevron-right"></i>Tentang</a></li>
+          <li><a href="contact.html"><i class="bi bi-chevron-right"></i>Kontak</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-3 offset-lg-1">
+        <div class="footer-title">Kontak</div>
+        <div class="footer-contact-item"><i class="bi bi-telephone-fill"></i><span>+62 812-3456-7890</span></div>
+        <div class="footer-contact-item"><i class="bi bi-envelope-fill"></i><span>hello@sanaree.coffee</span></div>
+        <div class="footer-contact-item"><i class="bi bi-clock-fill"></i><span>Sen–Jum 07.00–22.00</span></div>
+      </div>
+    </div>
+  </div>
+  <hr class="footer-divider" />
+  <div class="container"><div class="footer-bottom"><span>&copy; 2025 Sanareé Coffee.</span><span>Made with <i class="bi bi-heart-fill" style="color:#E74C3C"></i></span></div></div>
+</footer>
+
+<button id="back-to-top"><i class="bi bi-chevron-up"></i></button>
+<div class="lightbox-overlay" id="lightbox"><button class="lightbox-close" id="lightbox-close"><i class="bi bi-x-lg"></i></button><img class="lightbox-img" id="lightbox-img" src="" alt="Preview" /></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
